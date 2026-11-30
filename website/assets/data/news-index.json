@@ -1,7 +1,33 @@
 {
-  "generated_at": "2026-11-29T10:32:21.917722+09:00",
-  "count": 71,
+  "generated_at": "2026-11-30T11:08:29.074756+09:00",
+  "count": 72,
   "posts": [
+    {
+      "slug": "2026-11-30-medical-ad-review-common-expressions",
+      "title": "의료광고 심의 통과 표현 분석: 효과 단정 피해간 사례",
+      "summary": "의료광고 심의 통과 표현에서 효과 단정을 피해간 사례를 분석합니다.",
+      "date": "2026-11-30",
+      "published_at": "2026-11-30T11:06:49.077308+09:00",
+      "cover": "/assets/news/2026-11-30-medical-ad-review-common-expressions-photo.jpg",
+      "thumb": "/assets/news/2026-11-30-medical-ad-review-common-expressions-thumb.jpg",
+      "infographic_type": "checklist",
+      "tags": [
+        "의료광고",
+        "심의 통과",
+        "병원 마케팅",
+        "리프팅",
+        "법률 준수"
+      ],
+      "topic_key": "단정 분석 사례 심의 의료광고 통과",
+      "angle_key": "top-expressions",
+      "sources": [
+        {
+          "title": "admedical 자체 집계 — 지난주 (2026-11-23 ~ 2026-11-29) 심의 통과 시안 분석",
+          "source": "admedical 자체 데이터",
+          "link": "https://www.admedical.co.kr/top20"
+        }
+      ]
+    },
     {
       "slug": "2026-11-29-medical-advertising-differences-by-department",
       "title": "의료광고 심의 통과 문구, 진료과별 차이점",
