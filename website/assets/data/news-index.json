@@ -1,7 +1,31 @@
 {
-  "generated_at": "2026-11-30T11:08:29.074756+09:00",
-  "count": 72,
+  "generated_at": "2026-12-01T18:33:04.048505+09:00",
+  "count": 73,
   "posts": [
+    {
+      "slug": "2026-12-01-medical-advertising-department-comparison",
+      "title": "진료과별 의료광고 문구 차이 분석",
+      "summary": "진료과별로 다른 의료광고 문구를 비교 분석합니다.",
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T18:31:14.447295+09:00",
+      "cover": "/assets/news/2026-12-01-medical-advertising-department-comparison-photo.jpg",
+      "thumb": "/assets/news/2026-12-01-medical-advertising-department-comparison-thumb.jpg",
+      "infographic_type": "comparison",
+      "tags": [
+        "의료광고",
+        "병원마케팅",
+        "진료과별 비교"
+      ],
+      "topic_key": "문구 분석 의료광고 진료과별 차이",
+      "angle_key": "dept-compare",
+      "sources": [
+        {
+          "title": "admedical 자체 집계 — 지난주 (2026-11-23 ~ 2026-11-29) 심의 통과 시안 분석",
+          "source": "admedical 자체 데이터",
+          "link": "https://www.admedical.co.kr/top20"
+        }
+      ]
+    },
     {
       "slug": "2026-11-30-medical-ad-review-common-expressions",
       "title": "의료광고 심의 통과 표현 분석: 효과 단정 피해간 사례",
