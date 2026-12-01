@@ -232,7 +232,9 @@ def publish_one(client, posts: list[dict], candidates: list, stats: dict,
     # 매일 차단된다 — 막으려던 17일 0편 사고를 그대로 재현한다.
     # 직전 자체 집계 기사 하나만 본다. 각도 목록이 1종으로 쪼그라든 날
     # (데이터가 모자라 angles 가 하나만 만들어진 날)만 걸린다.
-    last_angle = next((p.get("angle_key") for p in posts if p.get("angle_key")), "")
+    # 최근에 쓴 각도 (최신이 앞). build_topic 이 여기 없는 각도를 먼저 쓴다.
+    recent_angles = [p.get("angle_key") for p in posts if p.get("angle_key")]
+    last_angle = recent_angles[0] if recent_angles else ""
 
     progress(client, "주제 선정", "수집된 기사에서 오늘 다룰 주제 고르는 중", done=index)
 
@@ -253,7 +255,7 @@ def publish_one(client, posts: list[dict], candidates: list, stats: dict,
     #
     # 심의 통과 시안 16,000건 집계는 다른 곳에 없다. 이걸로 쓴 글만 이 사이트가
     # 원본이다. 외부 뉴스는 데이터에 새로 쓸 것이 없는 날의 대타로 내린다.
-    topic = news_data_story.build_topic()
+    topic = news_data_story.build_topic(recent_angles[:DEDUP_WINDOW])
     # 주제문 유사도로 막지 않는다. 주제문에는 집계 숫자와 진료과명이 그대로 들어가서
     # 발행된 제목과 구조적으로 닮는다. 2026-11-24 에 '진료과 비교' 각도가 11-19 기사
     # 제목과 0.28 을 넘겨 버려졌고, 대타로 고른 외부 뉴스가 반려돼 그날 0편이 됐다.

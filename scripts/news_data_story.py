@@ -64,8 +64,12 @@ def _delta(this: list[dict], last: list[dict]) -> list[tuple[str, int, int]]:
     return out
 
 
-def build_topic() -> dict | None:
-    """우리 데이터로 오늘 쓸 주제를 만든다. 데이터가 모자라면 None."""
+def build_topic(recent_angles: list[str] | None = None) -> dict | None:
+    """우리 데이터로 오늘 쓸 주제를 만든다. 데이터가 모자라면 None.
+
+    recent_angles — 최근에 쓴 각도 식별자, **최신이 앞**. 여기 없는 각도를
+    먼저 쓰고, 전부 썼으면 가장 오래전에 쓴 것을 쓴다.
+    """
     stats = _load("statistics.json")
     weekly = _load("weekly_top20.json")
     this_week = _load("this_week_top20.json")
@@ -173,9 +177,27 @@ def build_topic() -> dict | None:
     if not angles:
         return None
 
-    # 날짜 기준으로 고른다. 어제와 다른 각도가 나오게 한다.
-    idx = (datetime.now(KST).date().toordinal()) % len(angles)
-    topic, angle, angle_key = angles[idx]
+    # 최근에 안 쓴 각도를 고른다.
+    #
+    # 예전에는 `ordinal % len(angles)` 만 썼다. 각도 개수가 날마다 변하면
+    # (집계 데이터가 모자라 어떤 각도가 빠지는 날이 있다) 주기가 무너져서
+    # **격일로 같은 각도가 돌아온다.** 2026-11-28~12-01 에 각도 4종이 살아
+    # 있었는데도 top-expressions / dept-compare 둘만 번갈아 나왔고,
+    # 11-29 와 12-01 기사 제목이 거의 같아졌다
+    # ("의료광고 심의 통과 문구, 진료과별 차이점" / "진료과별 의료광고 문구 차이 분석").
+    #
+    # 날짜 회전은 동순위 때의 섞기용으로만 남긴다.
+    recent = [k for k in (recent_angles or []) if k]
+
+    def staleness(key: str) -> int:
+        """작을수록 먼저 쓴다. 0 = 최근 목록에 아예 없음."""
+        if key not in recent:
+            return 0
+        return len(recent) - recent.index(key)
+
+    start = (datetime.now(KST).date().toordinal()) % len(angles)
+    ordered = angles[start:] + angles[:start]
+    topic, angle, angle_key = min(ordered, key=lambda a: staleness(a[2]))
 
     src = NewsItem(
         title=f"admedical 자체 집계 — {weekly.get('label', '지난주')} 심의 통과 시안 분석",

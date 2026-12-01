@@ -376,6 +376,22 @@ def check_data_story_angles() -> None:
         fail("자체 집계 각도", f"news_data_story 를 읽을 수 없음: {e}")
         return
 
+    # 발행분에 쌓인 각도를 그대로 넘겨야 실제 동작을 검사하는 것이 된다.
+    # 인자 없이 부르면 날짜 회전만 타므로, 바로 이 버그(각도 개수가 변하면
+    # 격일로 같은 각도가 돌아온다)를 못 잡는다.
+    try:
+        import news_pipeline
+        idx = json.loads((WEB / "assets" / "data" / "news-index.json")
+                         .read_text(encoding="utf-8"))
+        history = [x.get("angle_key") for x
+                   in sorted(idx.get("posts", []), key=news_pipeline.sort_key,
+                             reverse=True)
+                   if x.get("angle_key")]
+    except Exception:
+        history = []
+
+    published = list(history[:8])   # 실제 발행된 각도 (최신이 앞)
+
     seen = []
     real = news_data_story.datetime
     for i in range(14):
@@ -389,7 +405,7 @@ def check_data_story_angles() -> None:
 
         news_data_story.datetime = _Fixed
         try:
-            topic = news_data_story.build_topic()
+            topic = news_data_story.build_topic(history[:10])
         finally:
             news_data_story.datetime = real
 
@@ -407,12 +423,29 @@ def check_data_story_angles() -> None:
                                    f"각도로 중복을 판정할 수 없습니다")
             return
         seen.append(key)
+        history.insert(0, key)
 
     for a, b in zip(seen, seen[1:]):
         if a == b:
             fail("자체 집계 각도",
-                 f"연이은 이틀이 같은 각도({a})입니다 — 날짜 회전이 깨졌습니다")
+                 f"연이은 이틀이 같은 각도({a})입니다 — 각도 회전이 깨졌습니다")
             return
+    # 앞을 내다보는 검사만으로는 부족하다. 집계 데이터를 고정한 시뮬레이션은
+    # 각도 개수가 일정하므로 회전이 늘 깔끔해 보인다. 실제 버그는 **각도 개수가
+    # 날마다 바뀔 때**만 나타났다 (2026-11-28~12-01: 4종이 살아 있는데도
+    # 둘만 번갈아 나와 11-29·12-01 기사 제목이 거의 같아졌다).
+    # 그래서 '실제로 발행된 것' 을 본다.
+    #
+    # 이미 나간 기사는 되돌릴 수 없으므로 경고로 둔다. 실패로 하면 과거의
+    # 실수 하나가 이후 모든 배포를 영구히 막는다.
+    if len(set(published)) > 2:
+        for i in range(len(published) - 2):
+            if published[i] == published[i + 2]:
+                warn("자체 집계 각도",
+                     f"'{published[i]}' 각도가 자체 집계 기사 2편 간격으로 "
+                     f"반복됐습니다 (최근 {len(set(published))}종 사용) — "
+                     f"기사 제목이 겹칠 수 있습니다")
+                break
     if len(set(seen)) < 2:
         fail("자체 집계 각도", f"14일간 각도가 {len(set(seen))}종뿐입니다: {set(seen)}")
 
