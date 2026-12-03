@@ -359,6 +359,44 @@ def check_news_index() -> None:
             fail("뉴스 주제", f"{post['slug']} → 특정 병원 소식(홍보): {title}")
 
     check_data_story_angles()
+    check_news_day_gaps(posts)
+
+
+def check_news_day_gaps(posts: list[dict]) -> None:
+    """발행이 빠진 날이 중간에 있는지.
+
+    신선도 검사(`check_live_news_freshness`)는 **최신 기사의 나이**만 본다.
+    그래서 흐름 중간에 뚫린 구멍은 못 잡는다 — 2026-12-02 가 그랬다.
+    최신 기사가 12-03 이라 나이는 0일이었고 검사는 조용했다.
+
+    원인은 발행 실패가 아니었다. GitHub 예약 실행이 최대 20시간 밀려
+    12-02 UTC 분이 한국시간 12-03 01:19 에 돌았다. 실행은 "신규 1편" 으로
+    성공했으므로 실패 알림도 없었다.
+
+    이미 지난 구멍은 메울 수 없으므로 경고로 둔다. 실패로 하면 과거의
+    구멍 하나가 이후 모든 배포를 영구히 막는다.
+    """
+    days = sorted({p["date"] for p in posts if p.get("date")}, reverse=True)[:14]
+    if len(days) < 3:
+        return
+    try:
+        have = {date.fromisoformat(d) for d in days}
+    except ValueError:
+        return
+
+    newest, oldest = max(have), min(have)
+    missing = []
+    cur = oldest
+    while cur < newest:
+        cur += timedelta(days=1)
+        if cur not in have and cur != newest:
+            missing.append(cur.isoformat())
+
+    if missing:
+        warn("뉴스 발행 공백",
+             f"기사가 없는 날: {', '.join(missing)} "
+             f"(하루 1편이 설계값이다. 예약 실행이 밀리면 한국시간 날짜가 "
+             f"넘어가 그날이 비고, 실행은 성공으로 남아 알림이 없다)")
 
 
 def check_data_story_angles() -> None:
