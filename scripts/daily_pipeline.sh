@@ -331,6 +331,48 @@ else
     fi
 fi
 
+# ── 기사 발행을 맥북이 직접 깨운다 (2026-12-04) ──────────────────────────────
+# GitHub 예약 실행이 **밀린 게 아니라 아예 안 띄워졌다.** 12-02 20:30 UTC
+# 이후 세 슬롯이 연속으로 건너뛰어졌고(12-02 분, 12-03 20:47, 12-04 02:47),
+# API 로 확인하니 run 이 **생성조차 되지 않았다** — 지연 목록에도 없었다.
+# 같은 저장소의 validate.yml 예약은 같은 기간에 13분 지연으로 정상 동작했으므로
+# Actions 전체 장애도, 할당량 문제도 아니다. 하루 세 번 cron 을 걸어둔 것도
+# 띄워지지 않으면 아무 의미가 없다 (12-03 은 그래서 0편이 될 뻔했다).
+#
+# 그래서 2차 경로를 둔다 — 파이프라인 끝에서 workflow_dispatch 로 깨운다.
+# **발행은 그대로 클라우드에서 돈다.** 맥북은 POST 한 번만 보낸다.
+# 맥북에서 직접 돌리지 않는 이유: 기사용 한글 폰트·이미지 모델·환경변수가
+# 전부 러너에 맞춰져 있고, 로컬에서 돌리면 오전 push 충돌 문제가 되살아난다.
+# 그날(KST) 기사가 이미 있으면 news_pipeline.py 가 즉시 끝내므로 중복은 없다.
+# 토큰은 git push 가 쓰는 것과 같은 키체인 자격증명을 그대로 꺼내 쓴다
+# (별도 토큰을 파일에 적어두지 않는다).
+if [ "$GIT_BROKEN" = "0" ]; then
+    echo ""
+    echo "--- [기사 발행 트리거] $(date '+%H:%M:%S') ---"
+    NEWS_REPO=$(git config --get remote.origin.url 2>/dev/null \
+                | sed -E 's#.*github\.com[:/]##; s#\.git$##')
+    NEWS_TOKEN=$(printf 'protocol=https\nhost=github.com\n\n' \
+                 | git credential fill 2>/dev/null | sed -n 's/^password=//p')
+    if [ -z "$NEWS_REPO" ] || [ -z "$NEWS_TOKEN" ]; then
+        echo "[news] ⚠ 저장소명 또는 GitHub 토큰을 못 찾아 건너뜁니다 — 예약 실행에만 의존하게 됩니다"
+    else
+        wait_for_network 120 "news"
+        DISPATCH_CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 -X POST \
+            -H 'Accept: application/vnd.github+json' \
+            -H "Authorization: Bearer $NEWS_TOKEN" \
+            "https://api.github.com/repos/${NEWS_REPO}/actions/workflows/news-daily.yml/dispatches" \
+            -d '{"ref":"main"}' 2>/dev/null)
+        if [ "$DISPATCH_CODE" = "204" ]; then
+            echo "[news] 발행 워크플로를 깨웠습니다 (workflow_dispatch) — 클라우드에서 작성·커밋됩니다"
+        else
+            echo "[news] ❌ 발행 트리거 실패 (HTTP ${DISPATCH_CODE:-없음})"
+            echo "[news]    토큰에 workflow 권한이 없거나 네트워크가 죽은 것입니다."
+            echo "[news]    이 상태로 예약 실행까지 안 띄워지면 그날 기사가 빕니다 — /admin 에서 확인할 것."
+        fi
+    fi
+    unset NEWS_TOKEN
+fi
+
 echo ""
 echo "================================================================"
 echo "[$(date '+%Y-%m-%d %H:%M:%S')] 일일 파이프라인 종료"
