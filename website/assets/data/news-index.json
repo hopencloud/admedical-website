@@ -1,7 +1,33 @@
 {
-  "generated_at": "2026-12-04T14:58:53.024766+09:00",
-  "count": 75,
+  "generated_at": "2026-12-05T00:27:34.932545+09:00",
+  "count": 76,
   "posts": [
+    {
+      "slug": "2026-12-05-medical-advertising-approval-top-5-terms",
+      "title": "의료광고 심의 통과 표현 분석: 리프팅 등 상위 5개",
+      "summary": "지난주 심의 통과한 의료광고 표현 중 '리프팅'이 가장 많이 사용되었습니다.",
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T00:25:56.735483+09:00",
+      "cover": "/assets/news/2026-12-05-medical-advertising-approval-top-5-terms-photo.jpg",
+      "thumb": "/assets/news/2026-12-05-medical-advertising-approval-top-5-terms-thumb.jpg",
+      "infographic_type": "comparison",
+      "tags": [
+        "의료광고",
+        "심의 통과",
+        "병원 마케팅",
+        "비급여 광고",
+        "광고 표현"
+      ],
+      "topic_key": "5개 리프팅 분석 상위 심의 의료광고",
+      "angle_key": "top-expressions",
+      "sources": [
+        {
+          "title": "admedical 자체 집계 — 지난주 (2026-11-23 ~ 2026-11-29) 심의 통과 시안 분석",
+          "source": "admedical 자체 데이터",
+          "link": "https://www.admedical.co.kr/top20"
+        }
+      ]
+    },
     {
       "slug": "2026-12-04-medical-advertising-review-increase-impact",
       "title": "의료광고 심의 통과 건수 증가와 그 의미",
