@@ -6,8 +6,8 @@
         <description>병의원 마케터를 위한 의료광고 규제·정책·시장 동향 브리핑. 대한의사협회 의료광고심의위원회 통과 시안 데이터와 함께 매일 업데이트됩니다.</description>
         <language>ko</language>
         <generator>admedical news pipeline</generator>
-        <lastBuildDate>Sat, 05 Dec 2026 00:27:34 +0900</lastBuildDate>
-        <pubDate>Sat, 05 Dec 2026 00:27:34 +0900</pubDate>
+        <lastBuildDate>Sun, 06 Dec 2026 00:59:50 +0900</lastBuildDate>
+        <pubDate>Sun, 06 Dec 2026 00:59:50 +0900</pubDate>
         <ttl>60</ttl>
         <atom:link href="https://www.admedical.co.kr/rss.xml" rel="self" type="application/rss+xml"/>
         <image>
@@ -15,6 +15,18 @@
             <title>admedical 의료광고 인사이트</title>
             <link>https://www.admedical.co.kr/news</link>
         </image>
+        <item>
+            <title>의료광고 심의에서 '재활치료' 표현 증가</title>
+            <link>https://www.admedical.co.kr/news/2026-12-06-medical-advertising-rehabilitation-approval</link>
+            <guid isPermaLink="true">https://www.admedical.co.kr/news/2026-12-06-medical-advertising-rehabilitation-approval</guid>
+            <description>'재활치료' 표현의 심의 통과가 증가한 이유와 마케터가 확인할 점.</description>
+            <author>admedical</author>
+            <pubDate>Sun, 06 Dec 2026 00:58:17 +0900</pubDate>
+            <category>의료광고</category>
+            <category>재활치료</category>
+            <category>심의통과</category>
+            <enclosure url="https://www.admedical.co.kr/assets/news/2026-12-06-medical-advertising-rehabilitation-approval-photo.jpg" type="image/jpeg" length="0"/>
+        </item>
         <item>
             <title>의료광고 심의 통과 표현 분석: 리프팅 등 상위 5개</title>
             <link>https://www.admedical.co.kr/news/2026-12-05-medical-advertising-approval-top-5-terms</link>
