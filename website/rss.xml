@@ -6,8 +6,8 @@
         <description>병의원 마케터를 위한 의료광고 규제·정책·시장 동향 브리핑. 대한의사협회 의료광고심의위원회 통과 시안 데이터와 함께 매일 업데이트됩니다.</description>
         <language>ko</language>
         <generator>admedical news pipeline</generator>
-        <lastBuildDate>Mon, 07 Dec 2026 05:05:32 +0900</lastBuildDate>
-        <pubDate>Mon, 07 Dec 2026 05:05:32 +0900</pubDate>
+        <lastBuildDate>Tue, 08 Dec 2026 05:19:56 +0900</lastBuildDate>
+        <pubDate>Tue, 08 Dec 2026 05:19:56 +0900</pubDate>
         <ttl>60</ttl>
         <atom:link href="https://www.admedical.co.kr/rss.xml" rel="self" type="application/rss+xml"/>
         <image>
@@ -15,6 +15,20 @@
             <title>admedical 의료광고 인사이트</title>
             <link>https://www.admedical.co.kr/news</link>
         </image>
+        <item>
+            <title>정형외과 광고 심의 통과 시안의 공통점 분석</title>
+            <link>https://www.admedical.co.kr/news/2026-12-08-orthopedic-ad-approval-pattern</link>
+            <guid isPermaLink="true">https://www.admedical.co.kr/news/2026-12-08-orthopedic-ad-approval-pattern</guid>
+            <description>정형외과 광고 심의 통과 시안의 공통 표현과 그 위험성을 분석합니다.</description>
+            <author>admedical</author>
+            <pubDate>Tue, 08 Dec 2026 05:18:16 +0900</pubDate>
+            <category>의료광고</category>
+            <category>심의 통과</category>
+            <category>정형외과</category>
+            <category>병원 마케팅</category>
+            <category>광고 주의사항</category>
+            <enclosure url="https://www.admedical.co.kr/assets/news/2026-12-08-orthopedic-ad-approval-pattern-photo.jpg" type="image/jpeg" length="0"/>
+        </item>
         <item>
             <title>의료광고 심의: 진료과별 광고 문구 차이</title>
             <link>https://www.admedical.co.kr/news/2026-12-07-medical-ad-approval-department-comparison</link>
