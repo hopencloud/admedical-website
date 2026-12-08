@@ -622,18 +622,62 @@ def save_index(posts: list[dict]) -> None:
     INDEX_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def _file_mtime(rel_path: str) -> str | None:
-    """실제 파일이 마지막으로 바뀐 날짜. 사이트맵 lastmod 용.
+_LASTMOD_CACHE: dict[str, str | None] = {}
 
-    발행일을 그대로 쓰면 나중에 제목이나 본문을 고쳐도 lastmod 가 그대로라
-    검색엔진이 "안 바뀐 페이지" 로 보고 다시 안 온다. 2026-08-27 에 기사 31편의
-    검색용 제목을 전부 바꿨는데 lastmod 는 8월 1일에 머물러 있었다.
+
+def _file_mtime(rel_path: str) -> str | None:
+    """그 파일이 **마지막으로 실제 바뀐** 날짜. 사이트맵 lastmod 용.
+
+    발행일을 그대로 쓰면 안 된다 — 나중에 제목이나 본문을 고쳐도 lastmod 가
+    그대로라 검색엔진이 "안 바뀐 페이지" 로 보고 다시 오지 않는다.
+    2026-08-27 에 기사 31편의 검색용 제목을 전부 바꿨는데 lastmod 는 8월 1일에
+    머물러 있었다.
+
+    **파일 수정시각(st_mtime)으로 정해도 안 된다 (2026-12-08).**
+    GitHub Actions 러너는 매번 새로 checkout 하므로 모든 파일의 mtime 이
+    checkout 시각이 된다. 그래서 기사 79편의 lastmod 가 매일 오늘 날짜로
+    바뀌었고, `indexnow.py --changed 2` 의 "최근 변경분만" 필터가 통째로
+    무력화돼 **매일 전체를 재제출**했다 (12-08 에 한 번에 80 URL × 2 엔드포인트).
+    빙·네이버가 "이 사이트는 모든 페이지가 매일 바뀐다" 고 판단하면 lastmod
+    신호 자체를 무시한다 — 스팸 신호로 볼 수도 있다. 네이버는 지금도 수집이
+    거의 없어서 신뢰를 잃으면 회복이 더 어렵다.
+
+    그래서 **git 커밋 날짜**를 쓴다. 내용이 실제로 바뀐 시점이 그것뿐이다.
+    러너에서 쓰려면 `fetch-depth: 0` 이 필요하다 — 얕은 클론에는 이력이 없다.
+    이력을 못 읽으면(새 기사, git 없는 환경) 오늘(KST)로 둔다.
     """
     f = WEB / rel_path
     if not f.exists():
         return None
-    from datetime import date
-    return date.fromtimestamp(f.stat().st_mtime).isoformat()
+    if rel_path in _LASTMOD_CACHE:
+        return _LASTMOD_CACHE[rel_path]
+
+    out = None
+    try:
+        import subprocess
+        # 날짜 변환은 **git 에 맡긴다.** `%cs` 는 커밋에 기록된 타임존
+        # 그대로라 러너(UTC)에서 커밋된 한국시간 오전 발행분이 전날로 찍히고,
+        # `%cI` 를 파이썬으로 파싱하면 3.9 의 fromisoformat 이 'Z' 를 못 읽어
+        # ValueError 로 **조용히 오늘 날짜로 떨어진다** (실제로 80편 중 31편이
+        # 그렇게 됐다 — 고쳤는데도 고쳐지지 않은 것처럼 보이는 종류의 버그다).
+        # format-local 은 TZ 환경변수를 따른다.
+        import os
+        r = subprocess.run(
+            ["git", "log", "-1", "--date=format-local:%Y-%m-%d", "--format=%cd",
+             "--", str(f.relative_to(ROOT))],
+            cwd=ROOT, capture_output=True, text=True, timeout=20,
+            env={**os.environ, "TZ": "Asia/Seoul"})
+        if r.returncode == 0:
+            out = r.stdout.strip()[:10] or None
+    except Exception:
+        out = None
+
+    # 아직 커밋되지 않은 파일(오늘 쓴 기사)은 오늘이 맞다.
+    # 날짜는 **KST 기준**이어야 한다 — 러너는 UTC 라 date.today() 를 쓰면
+    # 한국시간 오전 5시 발행분이 전날 날짜로 찍힌다.
+    out = out or datetime.now(KST).date().isoformat()
+    _LASTMOD_CACHE[rel_path] = out
+    return out
 
 
 def refresh_static_lastmod() -> None:

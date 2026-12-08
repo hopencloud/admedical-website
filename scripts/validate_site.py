@@ -289,6 +289,43 @@ def check_sitemap() -> None:
         if url not in locs:
             warn("사이트맵", f"{rel(p)} 누락 ({url})")
 
+    check_sitemap_lastmod(text)
+
+
+def check_sitemap_lastmod(text: str) -> None:
+    """기사 lastmod 가 한꺼번에 '방금' 으로 갱신됐는지 (2026-12-08).
+
+    lastmod 를 파일 수정시각(st_mtime)으로 정하고 있었다. GitHub Actions 러너는
+    매번 새로 checkout 하므로 모든 파일의 mtime 이 checkout 시각이 되고, 그래서
+    기사 79편의 lastmod 가 **매일 오늘 날짜로** 바뀌었다. `indexnow.py
+    --changed 2` 의 "최근 변경분만" 필터가 무력화돼 매일 전체를 재제출했다.
+    빙·네이버가 "모든 페이지가 매일 바뀐다" 고 보면 lastmod 신호를 무시한다.
+
+    **과거 날짜에 몰린 것은 정상이다.** 2026-11-02 에 뉴스레터를 걷어내면서
+    기사 46편을 한꺼번에 고쳤고, 그건 실제로 그날 바뀐 것이다. 비정상은
+    "전부 방금 바뀐 것으로 되어 있다" 쪽이므로 **오늘·어제 날짜만** 본다.
+    과거 날짜로 검사하면 정당한 일괄 수정 때문에 영구히 경고가 남는다.
+    """
+    arts: list[str] = []
+    for block in re.findall(r"<url>(.*?)</url>", text, flags=re.S):
+        loc = re.search(r"<loc>(.*?)</loc>", block)
+        lm = re.search(r"<lastmod>(.*?)</lastmod>", block)
+        if loc and lm and "/news/" in loc.group(1):
+            arts.append(lm.group(1)[:10])
+    if len(arts) < 10:
+        return
+
+    today = datetime.now(KST).date()
+    fresh = sum(1 for d in arts
+                if d in (today.isoformat(), (today - timedelta(days=1)).isoformat()))
+    share = fresh / len(arts)
+    if share >= 0.5:
+        fail("사이트맵 lastmod",
+             f"기사 {len(arts)}개 중 {fresh}개({share:.0%})의 lastmod 가 오늘·어제입니다 — "
+             f"lastmod 가 파일 mtime 으로 돌아갔을 가능성이 큽니다. "
+             f"이대로면 indexnow 가 매일 전체를 재제출합니다 "
+             f"(news_render._file_mtime 은 git 커밋 날짜를 써야 합니다)")
+
 
 def check_rss() -> None:
     path = WEB / "rss.xml"

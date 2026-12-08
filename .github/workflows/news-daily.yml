@@ -62,6 +62,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          # 전체 이력이 필요하다. 사이트맵 lastmod 를 **git 커밋 날짜**로
+          # 정하기 때문이다(news_render._file_mtime). 얕은 클론에는 이력이
+          # 없어서 전부 "오늘" 로 떨어지고, 그러면 indexnow 가 매일 기사
+          # 전체를 재제출한다 — 바로 그 버그를 고치려고 바꾼 것이다.
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -94,8 +99,10 @@ jobs:
       # 파이프라인 바로 앞에서 원격 최신으로 맞춰 창을 닫는다.
       - name: 원격 최신 상태로 맞추기 (중복 발행 방지)
         run: |
-          git fetch --depth=1 origin main
-          git reset --hard FETCH_HEAD
+          # --depth=1 을 주면 안 된다. 전체 클론을 얕게 만들어 버려서
+          # lastmod 용 git 이력이 사라진다.
+          git fetch origin main
+          git reset --hard origin/main
           echo "현재 HEAD: $(git log -1 --format='%h %s')"
 
       - name: Run news pipeline
