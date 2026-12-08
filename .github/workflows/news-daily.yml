@@ -80,6 +80,24 @@ jobs:
           pip install "openai>=1.40.0" "supabase>=2.5.0" "python-dotenv>=1.0.0" \
                       "requests>=2.31.0" "Pillow>=10.0.0"
 
+      # 체크아웃은 **작업이 시작될 때** 받은 것이고, concurrency 로 줄을 서면
+      # 그 사이에 앞 실행이 기사를 push 한다. 그러면 이 실행의 작업공간에는
+      # 오늘 기사가 없는 상태라 "오늘 기사 있으면 종료" 검사를 통과해 버린다.
+      #
+      # 2026-12-07 에 실제로 났다. 맥북이 20:14:38 에 깨운 실행이 기사를
+      # push 하는 사이, 줄 서 있던 예약 실행이 20:20:11 에 체크아웃해
+      # **같은 날 두 번째 기사를 써버렸다**. 당연히 push 가 non-fast-forward 로
+      # 거부되고 rebase 충돌까지 나서 6번 재시도 끝에 실패했다.
+      # 기사는 버려졌지만 그 사이 이미지 생성 비용은 그대로 나갔다.
+      #
+      # 트리거가 4개(cron 3 + 맥북 dispatch)이므로 이 창은 매일 열린다.
+      # 파이프라인 바로 앞에서 원격 최신으로 맞춰 창을 닫는다.
+      - name: 원격 최신 상태로 맞추기 (중복 발행 방지)
+        run: |
+          git fetch --depth=1 origin main
+          git reset --hard FETCH_HEAD
+          echo "현재 HEAD: $(git log -1 --format='%h %s')"
+
       - name: Run news pipeline
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
