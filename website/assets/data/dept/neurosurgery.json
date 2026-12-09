@@ -1,10 +1,10 @@
 {
   "dept": "신경외과",
   "slug": "neurosurgery",
-  "ads_analyzed": 507,
+  "ads_analyzed": 508,
   "first_date": "2025-12-12",
-  "last_date": "2026-12-08",
-  "generated_at": "2026-12-09T05:14:54.695774+09:00",
+  "last_date": "2026-12-09",
+  "generated_at": "2026-12-10T05:12:51.649053+09:00",
   "expressions": [
     {
       "expression": "정형외과",
@@ -44,7 +44,7 @@
     },
     {
       "expression": "전문의",
-      "count": 109,
+      "count": 110,
       "examples": [
         "260206-중-207469",
         "260309-중-208995",
@@ -107,7 +107,7 @@
     },
     {
       "expression": "신경외과 전문의",
-      "count": 59,
+      "count": 60,
       "examples": [
         "260206-중-207469",
         "260227-중-208523",
