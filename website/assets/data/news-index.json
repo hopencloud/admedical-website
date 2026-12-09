@@ -1,7 +1,31 @@
 {
-  "generated_at": "2026-12-09T04:10:41.882579+09:00",
-  "count": 80,
+  "generated_at": "2026-12-10T00:37:24.960089+09:00",
+  "count": 81,
   "posts": [
+    {
+      "slug": "2026-12-10-medical-ad-approval-keywords-analysis",
+      "title": "의료광고 심의 통과 표현 '맞춤형' 외 4개 분석",
+      "summary": "최근 심의 통과한 의료광고 표현 분석: 맞춤형, 전문의 등 5개 표현.",
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T00:35:44.742678+09:00",
+      "cover": "/assets/news/2026-12-10-medical-ad-approval-keywords-analysis-photo.jpg",
+      "thumb": "/assets/news/2026-12-10-medical-ad-approval-keywords-analysis-thumb.jpg",
+      "infographic_type": "checklist",
+      "tags": [
+        "의료광고",
+        "병원 마케팅",
+        "광고 심의"
+      ],
+      "topic_key": "4개 맞춤형 분석 심의 의료광고 통과",
+      "angle_key": "top-expressions",
+      "sources": [
+        {
+          "title": "admedical 자체 집계 — 지난주 (2026-11-30 ~ 2026-12-06) 심의 통과 시안 분석",
+          "source": "admedical 자체 데이터",
+          "link": "https://www.admedical.co.kr/top20"
+        }
+      ]
+    },
     {
       "slug": "2026-12-09-medical-advertising-review-decline",
       "title": "의료광고 심의 통과 400건, 전주 대비 감소",
