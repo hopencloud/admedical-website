@@ -1,7 +1,33 @@
 {
-  "generated_at": "2026-12-10T00:37:24.960089+09:00",
-  "count": 81,
+  "generated_at": "2026-12-11T02:23:39.741744+09:00",
+  "count": 82,
   "posts": [
+    {
+      "slug": "2026-12-11-medical-advertising-acne-approval-trend",
+      "title": "의료광고 심의에서 '여드름' 표현 증가 분석",
+      "summary": "최근 의료광고 심의에서 '여드름' 표현이 자주 통과되고 있습니다.",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T02:22:02.821336+09:00",
+      "cover": "/assets/news/2026-12-11-medical-advertising-acne-approval-trend-photo.jpg",
+      "thumb": "/assets/news/2026-12-11-medical-advertising-acne-approval-trend-thumb.jpg",
+      "infographic_type": "comparison",
+      "tags": [
+        "의료광고",
+        "여드름",
+        "피부과",
+        "마케팅",
+        "심의"
+      ],
+      "topic_key": "분석 심의에서 여드름 의료광고 증가 표현",
+      "angle_key": "riser",
+      "sources": [
+        {
+          "title": "admedical 자체 집계 — 지난주 (2026-11-30 ~ 2026-12-06) 심의 통과 시안 분석",
+          "source": "admedical 자체 데이터",
+          "link": "https://www.admedical.co.kr/top20"
+        }
+      ]
+    },
     {
       "slug": "2026-12-10-medical-ad-approval-keywords-analysis",
       "title": "의료광고 심의 통과 표현 '맞춤형' 외 4개 분석",

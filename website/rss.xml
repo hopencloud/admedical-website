@@ -6,8 +6,8 @@
         <description>병의원 마케터를 위한 의료광고 규제·정책·시장 동향 브리핑. 대한의사협회 의료광고심의위원회 통과 시안 데이터와 함께 매일 업데이트됩니다.</description>
         <language>ko</language>
         <generator>admedical news pipeline</generator>
-        <lastBuildDate>Thu, 10 Dec 2026 00:37:24 +0900</lastBuildDate>
-        <pubDate>Thu, 10 Dec 2026 00:37:24 +0900</pubDate>
+        <lastBuildDate>Fri, 11 Dec 2026 02:23:39 +0900</lastBuildDate>
+        <pubDate>Fri, 11 Dec 2026 02:23:39 +0900</pubDate>
         <ttl>60</ttl>
         <atom:link href="https://www.admedical.co.kr/rss.xml" rel="self" type="application/rss+xml"/>
         <image>
@@ -15,6 +15,20 @@
             <title>admedical 의료광고 인사이트</title>
             <link>https://www.admedical.co.kr/news</link>
         </image>
+        <item>
+            <title>의료광고 심의에서 '여드름' 표현 증가 분석</title>
+            <link>https://www.admedical.co.kr/news/2026-12-11-medical-advertising-acne-approval-trend</link>
+            <guid isPermaLink="true">https://www.admedical.co.kr/news/2026-12-11-medical-advertising-acne-approval-trend</guid>
+            <description>최근 의료광고 심의에서 '여드름' 표현이 자주 통과되고 있습니다.</description>
+            <author>admedical</author>
+            <pubDate>Fri, 11 Dec 2026 02:22:02 +0900</pubDate>
+            <category>의료광고</category>
+            <category>여드름</category>
+            <category>피부과</category>
+            <category>마케팅</category>
+            <category>심의</category>
+            <enclosure url="https://www.admedical.co.kr/assets/news/2026-12-11-medical-advertising-acne-approval-trend-photo.jpg" type="image/jpeg" length="0"/>
+        </item>
         <item>
             <title>의료광고 심의 통과 표현 '맞춤형' 외 4개 분석</title>
             <link>https://www.admedical.co.kr/news/2026-12-10-medical-ad-approval-keywords-analysis</link>
