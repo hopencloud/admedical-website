@@ -1,7 +1,33 @@
 {
-  "generated_at": "2026-12-13T02:27:53.101634+09:00",
-  "count": 84,
+  "generated_at": "2026-12-14T01:46:25.555609+09:00",
+  "count": 85,
   "posts": [
+    {
+      "slug": "2026-12-14-medical-ad-review-decline-impact",
+      "title": "의료광고 심의 통과 건수 감소, 이유는?",
+      "summary": "지난주 의료광고 심의 통과 400건, 지지난주 대비 157건 감소.",
+      "date": "2026-12-14",
+      "published_at": "2026-12-14T01:44:44.621884+09:00",
+      "cover": "/assets/news/2026-12-14-medical-ad-review-decline-impact-photo.jpg",
+      "thumb": "/assets/news/2026-12-14-medical-ad-review-decline-impact-thumb.jpg",
+      "infographic_type": "stat_trend",
+      "tags": [
+        "의료광고",
+        "병원마케팅",
+        "광고심의",
+        "비급여",
+        "의료법"
+      ],
+      "topic_key": "감소 건수 심의 의료광고 이유는 통과",
+      "angle_key": "weekly-count",
+      "sources": [
+        {
+          "title": "admedical 자체 집계 — 지난주 (2026-11-30 ~ 2026-12-06) 심의 통과 시안 분석",
+          "source": "admedical 자체 데이터",
+          "link": "https://www.admedical.co.kr/top20"
+        }
+      ]
+    },
     {
       "slug": "2026-12-13-orthopedic-ad-approval-keywords",
       "title": "정형외과 광고 심의 통과 문구의 공통점과 주의사항",
