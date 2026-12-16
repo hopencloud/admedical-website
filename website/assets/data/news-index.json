@@ -1,7 +1,33 @@
 {
-  "generated_at": "2026-12-16T00:14:22.224903+09:00",
-  "count": 87,
+  "generated_at": "2026-12-17T05:36:56.280731+09:00",
+  "count": 88,
   "posts": [
+    {
+      "slug": "2026-12-17-medical-advertising-botox-approval-analysis",
+      "title": "의료광고 심의: '보톡스' 표현 통과 증가 분석",
+      "summary": "최근 '보톡스' 표현의 심의 통과가 증가했습니다. 마케터는 무엇을 확인해야 할까요?",
+      "date": "2026-12-17",
+      "published_at": "2026-12-17T05:35:05.926308+09:00",
+      "cover": "/assets/news/2026-12-17-medical-advertising-botox-approval-analysis-photo.jpg",
+      "thumb": "/assets/news/2026-12-17-medical-advertising-botox-approval-analysis-thumb.jpg",
+      "infographic_type": "checklist",
+      "tags": [
+        "의료광고",
+        "보톡스",
+        "병원 마케팅",
+        "피부과",
+        "의료법"
+      ],
+      "topic_key": "보톡스 분석 심의 의료광고 증가 통과",
+      "angle_key": "riser",
+      "sources": [
+        {
+          "title": "admedical 자체 집계 — 지난주 (2026-12-07 ~ 2026-12-13) 심의 통과 시안 분석",
+          "source": "admedical 자체 데이터",
+          "link": "https://www.admedical.co.kr/top20"
+        }
+      ]
+    },
     {
       "slug": "2026-12-16-medical-ad-phrases-comparison",
       "title": "진료과별 의료광고 심의 통과 문구 비교",
