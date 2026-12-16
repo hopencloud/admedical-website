@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-16T09:37:12.865940+09:00",
+  "generated_at": "2026-12-17T05:31:25.617102+09:00",
   "yesterday": {
-    "date": "2026-12-11",
-    "count": 116,
-    "pending": true
+    "date": "2026-12-16",
+    "count": 98,
+    "pending": false
   },
   "this_week": {
     "start": "2026-12-14",
-    "end": "2026-12-16",
-    "count": 0
+    "end": "2026-12-17",
+    "count": 251
   },
   "this_month": {
     "start": "2026-12-01",
-    "end": "2026-12-16",
-    "count": 831
+    "end": "2026-12-17",
+    "count": 1082
   },
   "last_week": {
     "start": "2026-12-07",
@@ -30,16 +30,11 @@
     "prev_count": 1498
   },
   "total": {
-    "count": 21088,
+    "count": 21339,
     "first_date": "2025-12-12",
-    "last_date": "2026-12-11"
+    "last_date": "2026-12-16"
   },
   "chart_30d": [
-    {
-      "date": "2026-11-17",
-      "count": 67,
-      "last_review_no": "261117-중-223843"
-    },
     {
       "date": "2026-11-18",
       "count": 116,
@@ -164,14 +159,21 @@
     },
     {
       "date": "2026-12-14",
-      "count": 0
+      "count": 79,
+      "last_review_no": "261214-중-225664"
     },
     {
       "date": "2026-12-15",
-      "count": 0
+      "count": 74,
+      "last_review_no": "261215-중-225738"
     },
     {
       "date": "2026-12-16",
+      "count": 98,
+      "last_review_no": "261216-중-225836"
+    },
+    {
+      "date": "2026-12-17",
       "count": 0
     }
   ]
