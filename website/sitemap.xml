@@ -96,9 +96,19 @@
     <!-- news:begin (자동 생성 — 직접 수정하지 마세요) -->
     <url>
         <loc>https://www.admedical.co.kr/news</loc>
-        <lastmod>2026-12-17</lastmod>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://www.admedical.co.kr/news/2026-12-18-orthopedic-advertising-approval-phrases</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <image:image>
+            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-18-orthopedic-advertising-approval-phrases-thumb.jpg</image:loc>
+            <image:title>정형외과 광고 심의 통과 문구의 비밀</image:title>
+        </image:image>
     </url>
     <url>
         <loc>https://www.admedical.co.kr/news/2026-12-17-medical-advertising-botox-approval-analysis</loc>
