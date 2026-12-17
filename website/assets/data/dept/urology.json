@@ -1,14 +1,14 @@
 {
   "dept": "비뇨의학과",
   "slug": "urology",
-  "ads_analyzed": 211,
+  "ads_analyzed": 212,
   "first_date": "2025-12-16",
-  "last_date": "2026-12-09",
-  "generated_at": "2026-12-17T05:31:49.757923+09:00",
+  "last_date": "2026-12-17",
+  "generated_at": "2026-12-18T05:09:37.812596+09:00",
   "expressions": [
     {
       "expression": "전문의",
-      "count": 100,
+      "count": 101,
       "examples": [
         "260202-중-207074",
         "260202-중-207077",
@@ -17,7 +17,7 @@
     },
     {
       "expression": "비뇨의학과 전문의",
-      "count": 98,
+      "count": 99,
       "examples": [
         "260202-중-207074",
         "260202-중-207077",
@@ -53,7 +53,7 @@
     },
     {
       "expression": "남성수술",
-      "count": 35,
+      "count": 36,
       "examples": [
         "260202-중-207077",
         "260203-중-207158",
