@@ -1,7 +1,33 @@
 {
-  "generated_at": "2026-12-19T05:17:24.883806+09:00",
-  "count": 90,
+  "generated_at": "2026-12-20T17:50:22.644278+09:00",
+  "count": 91,
   "posts": [
+    {
+      "slug": "2026-12-20-medical-ad-approval-lifting-analysis",
+      "title": "의료광고 심의 통과 표현, 효과 단정 피해간 이유",
+      "summary": "의료광고 심의 통과 표현 분석: 효과 단정과 최상급 표현 피해간 이유.",
+      "date": "2026-12-20",
+      "published_at": "2026-12-20T17:48:36.105484+09:00",
+      "cover": "/assets/news/2026-12-20-medical-ad-approval-lifting-analysis-photo.jpg",
+      "thumb": "/assets/news/2026-12-20-medical-ad-approval-lifting-analysis-thumb.jpg",
+      "infographic_type": "checklist",
+      "tags": [
+        "의료광고",
+        "심의 통과",
+        "병원 마케팅",
+        "표현 분석",
+        "광고 전략"
+      ],
+      "topic_key": "단정 심의 의료광고 이유 통과 표현",
+      "angle_key": "top-expressions",
+      "sources": [
+        {
+          "title": "admedical 자체 집계 — 지난주 (2026-12-07 ~ 2026-12-13) 심의 통과 시안 분석",
+          "source": "admedical 자체 데이터",
+          "link": "https://www.admedical.co.kr/top20"
+        }
+      ]
+    },
     {
       "slug": "2026-12-19-medical-ad-review-increase-strategy-change",
       "title": "의료광고 심의 통과 건수 증가, 마케팅 전략 변화",

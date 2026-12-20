@@ -96,9 +96,19 @@
     <!-- news:begin (자동 생성 — 직접 수정하지 마세요) -->
     <url>
         <loc>https://www.admedical.co.kr/news</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://www.admedical.co.kr/news/2026-12-20-medical-ad-approval-lifting-analysis</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <image:image>
+            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-20-medical-ad-approval-lifting-analysis-thumb.jpg</image:loc>
+            <image:title>의료광고 심의 통과 표현, 효과 단정 피해간 이유</image:title>
+        </image:image>
     </url>
     <url>
         <loc>https://www.admedical.co.kr/news/2026-12-19-medical-ad-review-increase-strategy-change</loc>
