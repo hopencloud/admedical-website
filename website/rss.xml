@@ -6,8 +6,8 @@
         <description>병의원 마케터를 위한 의료광고 규제·정책·시장 동향 브리핑. 대한의사협회 의료광고심의위원회 통과 시안 데이터와 함께 매일 업데이트됩니다.</description>
         <language>ko</language>
         <generator>admedical news pipeline</generator>
-        <lastBuildDate>Sun, 20 Dec 2026 17:50:22 +0900</lastBuildDate>
-        <pubDate>Sun, 20 Dec 2026 17:50:22 +0900</pubDate>
+        <lastBuildDate>Mon, 21 Dec 2026 05:05:24 +0900</lastBuildDate>
+        <pubDate>Mon, 21 Dec 2026 05:05:24 +0900</pubDate>
         <ttl>60</ttl>
         <atom:link href="https://www.admedical.co.kr/rss.xml" rel="self" type="application/rss+xml"/>
         <image>
@@ -15,6 +15,20 @@
             <title>admedical 의료광고 인사이트</title>
             <link>https://www.admedical.co.kr/news</link>
         </image>
+        <item>
+            <title>의료광고 심의: 진료과별 광고 문구 비교</title>
+            <link>https://www.admedical.co.kr/news/2026-12-21-medical-advertising-department-comparison</link>
+            <guid isPermaLink="true">https://www.admedical.co.kr/news/2026-12-21-medical-advertising-department-comparison</guid>
+            <description>의료광고 심의에서 진료과별 자주 사용되는 문구를 비교 분석합니다.</description>
+            <author>admedical</author>
+            <pubDate>Mon, 21 Dec 2026 05:03:43 +0900</pubDate>
+            <category>의료광고</category>
+            <category>병원 마케팅</category>
+            <category>의료법</category>
+            <category>광고 심의</category>
+            <category>비급여</category>
+            <enclosure url="https://www.admedical.co.kr/assets/news/2026-12-21-medical-advertising-department-comparison-photo.jpg" type="image/jpeg" length="0"/>
+        </item>
         <item>
             <title>의료광고 심의 통과 표현, 효과 단정 피해간 이유</title>
             <link>https://www.admedical.co.kr/news/2026-12-20-medical-ad-approval-lifting-analysis</link>

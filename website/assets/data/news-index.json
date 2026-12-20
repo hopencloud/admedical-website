@@ -1,7 +1,33 @@
 {
-  "generated_at": "2026-12-20T17:50:22.644278+09:00",
-  "count": 91,
+  "generated_at": "2026-12-21T05:05:24.726570+09:00",
+  "count": 92,
   "posts": [
+    {
+      "slug": "2026-12-21-medical-advertising-department-comparison",
+      "title": "의료광고 심의: 진료과별 광고 문구 비교",
+      "summary": "의료광고 심의에서 진료과별 자주 사용되는 문구를 비교 분석합니다.",
+      "date": "2026-12-21",
+      "published_at": "2026-12-21T05:03:43.787528+09:00",
+      "cover": "/assets/news/2026-12-21-medical-advertising-department-comparison-photo.jpg",
+      "thumb": "/assets/news/2026-12-21-medical-advertising-department-comparison-thumb.jpg",
+      "infographic_type": "comparison",
+      "tags": [
+        "의료광고",
+        "병원 마케팅",
+        "의료법",
+        "광고 심의",
+        "비급여"
+      ],
+      "topic_key": "광고 문구 비교 심의 의료광고 진료과별",
+      "angle_key": "dept-compare",
+      "sources": [
+        {
+          "title": "admedical 자체 집계 — 지난주 (2026-12-14 ~ 2026-12-20) 심의 통과 시안 분석",
+          "source": "admedical 자체 데이터",
+          "link": "https://www.admedical.co.kr/top20"
+        }
+      ]
+    },
     {
       "slug": "2026-12-20-medical-ad-approval-lifting-analysis",
       "title": "의료광고 심의 통과 표현, 효과 단정 피해간 이유",
