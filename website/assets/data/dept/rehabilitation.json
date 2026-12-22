@@ -1,10 +1,10 @@
 {
   "dept": "재활의학과",
   "slug": "rehabilitation",
-  "ads_analyzed": 341,
+  "ads_analyzed": 343,
   "first_date": "2025-12-12",
-  "last_date": "2026-12-18",
-  "generated_at": "2026-12-22T05:11:31.228996+09:00",
+  "last_date": "2026-12-22",
+  "generated_at": "2026-12-23T05:15:10.866351+09:00",
   "expressions": [
     {
       "expression": "정형외과",
@@ -35,7 +35,7 @@
     },
     {
       "expression": "전문의",
-      "count": 99,
+      "count": 100,
       "examples": [
         "260309-중-208995",
         "260311-중-209097",
@@ -62,7 +62,7 @@
     },
     {
       "expression": "재활의학과 전문의",
-      "count": 70,
+      "count": 71,
       "examples": [
         "260311-중-209097",
         "260401-중-210401",
@@ -116,7 +116,7 @@
     },
     {
       "expression": "재활치료",
-      "count": 52,
+      "count": 53,
       "examples": [
         "260225-중-208341",
         "260304-중-208705",

@@ -1,10 +1,10 @@
 {
   "dept": "비뇨의학과",
   "slug": "urology",
-  "ads_analyzed": 213,
+  "ads_analyzed": 214,
   "first_date": "2025-12-16",
-  "last_date": "2026-12-18",
-  "generated_at": "2026-12-22T05:11:31.475904+09:00",
+  "last_date": "2026-12-22",
+  "generated_at": "2026-12-23T05:15:11.162973+09:00",
   "expressions": [
     {
       "expression": "전문의",
@@ -26,7 +26,7 @@
     },
     {
       "expression": "요로결석",
-      "count": 68,
+      "count": 69,
       "examples": [
         "260202-중-207077",
         "260122-중-206500",
