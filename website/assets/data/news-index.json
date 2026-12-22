@@ -1,7 +1,33 @@
 {
-  "generated_at": "2026-12-22T01:23:54.746125+09:00",
-  "count": 93,
+  "generated_at": "2026-12-23T05:19:37.025804+09:00",
+  "count": 94,
   "posts": [
+    {
+      "slug": "2026-12-23-orthopedic-ads-approval-rise",
+      "title": "정형외과 광고 심의 통과 증가, 마케터가 알아야 할 점",
+      "summary": "정형외과 광고 심의 통과가 증가했습니다. 마케터가 확인할 사항을 안내합니다.",
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T05:17:54.442994+09:00",
+      "cover": "/assets/news/2026-12-23-orthopedic-ads-approval-rise-photo.jpg",
+      "thumb": "/assets/news/2026-12-23-orthopedic-ads-approval-rise-thumb.jpg",
+      "infographic_type": "checklist",
+      "tags": [
+        "의료광고",
+        "정형외과",
+        "마케팅",
+        "심의",
+        "법규"
+      ],
+      "topic_key": "광고 마케터가 심의 알아야 정형외과 증가",
+      "angle_key": "riser",
+      "sources": [
+        {
+          "title": "admedical 자체 집계 — 지난주 (2026-12-14 ~ 2026-12-20) 심의 통과 시안 분석",
+          "source": "admedical 자체 데이터",
+          "link": "https://www.admedical.co.kr/top20"
+        }
+      ]
+    },
     {
       "slug": "2026-12-22-orthopedic-ad-approval-phrases-analysis",
       "title": "정형외과 광고 심의 통과 문구 분석",
