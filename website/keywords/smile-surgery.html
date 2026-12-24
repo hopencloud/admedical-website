@@ -9,14 +9,82 @@
 <meta property="og:type" content="article"><meta property="og:site_name" content="admedical">
 <meta property="og:title" content="스마일수술 광고 문구 — 의료광고 심의 통과 사례"><meta property="og:description" content="의료광고 심의를 통과한 안과 광고 425건 중 '스마일수술' 표현이 86건 등장한 사례와 사용 맥락을 정리했습니다.">
 <meta property="og:url" content="https://www.admedical.co.kr/keywords/smile-surgery">
-<meta property="og:image" content="https://www.admedical.co.kr/assets/img/ogimage.png"><meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://www.admedical.co.kr/assets/img/ogimage.png"><meta property="og:image:alt" content="스마일수술 광고 문구 — 의료광고 심의 통과 사례"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="스마일수술 광고 문구 — 의료광고 심의 통과 사례"><meta name="twitter:description" content="의료광고 심의를 통과한 안과 광고 425건 중 '스마일수술' 표현이 86건 등장한 사례와 사용 맥락을 정리했습니다."><meta name="twitter:image" content="https://www.admedical.co.kr/assets/img/ogimage.png"><meta name="twitter:image:alt" content="스마일수술 광고 문구 — 의료광고 심의 통과 사례"><meta property="og:locale" content="ko_KR">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config={theme:{extend:{fontFamily:{sans:['"Pretendard Variable"','Pretendard','-apple-system','system-ui','sans-serif']},colors:{brand:{50:'#eff6ff',100:'#dbeafe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',900:'#1e3a8a'}},boxShadow:{soft:'0 1px 2px rgba(15,23,42,.04), 0 4px 12px rgba(15,23,42,.04)'}}}};</script>
 <link rel="stylesheet" href="/assets/css/site.css?v=20260804a"></head>
 <body class="bg-slate-50 text-slate-900 antialiased">
-<!-- 헤더: 배포 시 기존 페이지의 site-header 구간을 그대로 복사해 넣으세요 (build_header.py 생성 구간) -->
+<!-- site-header:begin (scripts/build_header.py 가 생성 — 직접 수정하지 마세요) -->
+<header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+        <a href="/" class="text-base md:text-xl font-bold text-brand-600 truncate tracking-tight">의료광고심의 통과 문구</a>
+
+        <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-700 shrink-0">
+            <a data-nav="/about" href="/about" class="px-3 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-50 transition">서비스 소개</a>
+
+            <div class="nav-dropdown" data-nav-group="/guide/">
+                <button type="button" class="nav-trigger px-3 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-50 transition inline-flex items-center" aria-haspopup="true">심의 가이드<span class="nav-caret">▾</span></button>
+                <div class="nav-dropdown__panel" role="menu">
+                    <a href="/guide/about-review" class="nav-dropdown__item">의료광고심의란?</a>
+                    <a href="/guide/application" class="nav-dropdown__item">심의 신청 방법</a>
+                    <a href="/guide/target-media" class="nav-dropdown__item">심의 대상 매체</a>
+                    <a href="/guide/exempt" class="nav-dropdown__item">심의 면제 광고</a>
+                    <a href="/guide/forbidden-expressions" class="nav-dropdown__item">의료광고 금지 표현</a>
+                    <a href="/guide/review-number" class="nav-dropdown__item">심의번호 읽는 법</a>
+                    <a href="/guide/faq" class="nav-dropdown__item">자주 묻는 질문</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown" data-nav-group="/top20">
+                <button type="button" class="nav-trigger px-3 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-50 transition inline-flex items-center" aria-haspopup="true">심의통과 TOP 20 키워드<span class="nav-caret">▾</span></button>
+                <div class="nav-dropdown__panel" role="menu">
+                    <a href="/top20?period=last-week" class="nav-dropdown__item">지난주</a>
+                    <a href="/top20?period=last-month" class="nav-dropdown__item">지난달</a>
+                    <a href="/top20?period=this-week" class="nav-dropdown__item">이번주</a>
+                    <a href="/top20?period=this-month" class="nav-dropdown__item">이번달</a>
+                </div>
+            </div>
+
+            <a data-nav="/expressions" href="/expressions" class="px-3 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-50 transition">진료과별 통과 표현</a>
+            <a data-nav="/news" href="/news" class="px-3 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-50 transition">의료광고 인사이트</a>
+
+            <a data-nav="/contact" href="/contact" class="px-3 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-50 transition">문의</a>
+        </nav>
+
+        <button id="mobile-menu-btn" class="md:hidden text-2xl text-slate-700 px-2" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    </div>
+
+    <nav id="mobile-menu" class="hidden md:hidden border-t border-slate-100 px-5 py-3 text-sm">
+        <a data-nav="/about" href="/about" class="block py-2 text-slate-700 hover:text-brand-600">서비스 소개</a>
+        <details class="mobile-group" data-nav-group="/guide/">
+            <summary>심의 가이드</summary>
+            <div class="mobile-group__items">
+                <a href="/guide/about-review">의료광고심의란?</a>
+                <a href="/guide/application">심의 신청 방법</a>
+                <a href="/guide/target-media">심의 대상 매체</a>
+                <a href="/guide/exempt">심의 면제 광고</a>
+                <a href="/guide/forbidden-expressions">의료광고 금지 표현</a>
+                <a href="/guide/review-number">심의번호 읽는 법</a>
+                <a href="/guide/faq">자주 묻는 질문</a>
+            </div>
+        </details>
+        <details class="mobile-group" data-nav-group="/top20">
+            <summary>심의통과 TOP 20 키워드</summary>
+            <div class="mobile-group__items">
+                <a href="/top20?period=last-week">지난주</a>
+                <a href="/top20?period=last-month">지난달</a>
+                <a href="/top20?period=this-week">이번주</a>
+                <a href="/top20?period=this-month">이번달</a>
+            </div>
+        </details>
+        <a data-nav="/expressions" href="/expressions" class="block py-2 text-slate-700 hover:text-brand-600">진료과별 통과 표현</a>
+        <a data-nav="/news" href="/news" class="block py-2 text-slate-700 hover:text-brand-600">의료광고 인사이트</a>
+        <a data-nav="/contact" href="/contact" class="block py-2 text-slate-700 hover:text-brand-600">문의</a>
+    </nav>
+</header>
+<!-- site-header:end -->
 <main class="max-w-3xl mx-auto px-5 sm:px-6 py-8 sm:py-12">
 <nav class="text-xs text-slate-500 mb-4"><a href="/" class="hover:text-brand-600">홈</a> › <a href="/keywords" class="hover:text-brand-600">키워드별 통과 사례</a> › <span class="text-slate-700">스마일수술</span></nav>
 <h1 class="text-3xl md:text-4xl font-bold mb-4 tracking-tight leading-tight">스마일수술 광고 문구 — 심의 통과 사례</h1>
