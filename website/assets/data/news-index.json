@@ -1,7 +1,33 @@
 {
-  "generated_at": "2026-12-24T09:09:25.635164+09:00",
-  "count": 95,
+  "generated_at": "2026-12-25T09:50:14.870275+09:00",
+  "count": 96,
   "posts": [
+    {
+      "slug": "2026-12-25-medical-advertising-approval-analysis",
+      "title": "의료광고 심의 통과 표현 분석",
+      "summary": "의료광고 심의에서 자주 통과된 표현의 특징을 분석합니다.",
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T09:48:27.419665+09:00",
+      "cover": "/assets/news/2026-12-25-medical-advertising-approval-analysis-photo.jpg",
+      "thumb": "/assets/news/2026-12-25-medical-advertising-approval-analysis-thumb.jpg",
+      "infographic_type": "checklist",
+      "tags": [
+        "의료광고",
+        "심의 통과",
+        "리프팅",
+        "병원 마케팅",
+        "광고 전략"
+      ],
+      "topic_key": "분석 심의 의료광고 통과 표현",
+      "angle_key": "top-expressions",
+      "sources": [
+        {
+          "title": "admedical 자체 집계 — 지난주 (2026-12-14 ~ 2026-12-20) 심의 통과 시안 분석",
+          "source": "admedical 자체 데이터",
+          "link": "https://www.admedical.co.kr/top20"
+        }
+      ]
+    },
     {
       "slug": "2026-12-24-medical-ad-approval-decrease-impact",
       "title": "의료광고 심의 통과 건수 감소와 영향 분석",
