@@ -394,7 +394,9 @@ function openReportModal({ display, text, reviewNum }) {
     // 봇 방지: 모달이 열린 시각 (서버에서 3초 미만 제출은 차단)
     modal.dataset.loadedAt = String(Date.now());
     modal.classList.remove("hidden");
-    ensureReportTurnstile();
+    // 모달이 화면에 그려진 뒤(레이아웃 완료 후) Turnstile 을 렌더/리셋한다.
+    // 숨김(display:none) 상태나 같은 틱에서 render 하면 위젯이 "확인 중"에 멈춘다.
+    requestAnimationFrame(() => requestAnimationFrame(() => ensureReportTurnstile()));
     setTimeout(() => document.getElementById("report-reason").focus(), 50);
 }
 
