@@ -83,7 +83,7 @@ def run_collector(seed_hint: int | None) -> None:
     session = collector.make_session()
     collector.collect_new(
         session, log, seed,
-        miss_limit=int(os.environ.get("ADMEDICAL_MISS_LIMIT", "15")),
+        miss_limit=int(os.environ.get("ADMEDICAL_MISS_LIMIT", "40")),
         max_attempts=int(os.environ.get("ADMEDICAL_MAX_ATTEMPTS", "300")),
     )
 

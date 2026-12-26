@@ -530,7 +530,7 @@ def process_one(session: requests.Session, suffix: int, log: logging.Logger,
 
 
 def collect_new(session: requests.Session, log: logging.Logger, seed: int, *,
-                miss_limit: int = 15, max_attempts: int = 250,
+                miss_limit: int = 40, max_attempts: int = 250,
                 gate: RateGate | None = None, known: set[int] | None = None) -> dict:
     """seed 부터 +1 씩 조회하며 신규 시안을 내려받는다.
 
@@ -598,8 +598,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--seed", type=int, default=None,
                         help="시작 승인번호 (생략하면 Supabase/metadata.csv/index.sqlite 최대값 + 1)")
-    parser.add_argument("--miss-limit", type=int, default=15,
-                        help="연속 결과 없음 종료 한도 (기본 15)")
+    # 2026-12-23 개편 후에는 같은 날 번호 사이에도 구멍이 있다.
+    # 12-24 첫 번호 226268 앞의 14개(226254~226267)가 비어 있었다(이전 시스템에서
+    # 승인된 건이 아직 안 올라온 것으로 보임). 15로 두면 그런 날 통째로 멈춘다.
+    parser.add_argument("--miss-limit", type=int, default=40,
+                        help="연속 결과 없음 종료 한도 (기본 40)")
     parser.add_argument("--max-attempts", type=int, default=250,
                         help="최대 조회 시도 횟수 (기본 250)")
     args = parser.parse_args()
