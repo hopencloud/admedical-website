@@ -1,7 +1,33 @@
 {
-  "generated_at": "2026-12-25T09:50:14.870275+09:00",
-  "count": 96,
+  "generated_at": "2026-12-26T09:38:03.080200+09:00",
+  "count": 97,
   "posts": [
+    {
+      "slug": "2026-12-26-medical-advertising-departmental-differences",
+      "title": "의료광고 심의: 진료과별 광고 문구 차이 분석",
+      "summary": "진료과별로 다른 의료광고 문구, 정형외과·내과·피부과를 비교합니다.",
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T09:36:25.125053+09:00",
+      "cover": "/assets/news/2026-12-26-medical-advertising-departmental-differences-photo.jpg",
+      "thumb": "/assets/news/2026-12-26-medical-advertising-departmental-differences-thumb.jpg",
+      "infographic_type": "comparison",
+      "tags": [
+        "의료광고",
+        "병원 마케팅",
+        "정형외과",
+        "내과",
+        "피부과"
+      ],
+      "topic_key": "광고 문구 분석 심의 의료광고 진료과별",
+      "angle_key": "dept-compare",
+      "sources": [
+        {
+          "title": "admedical 자체 집계 — 지난주 (2026-12-14 ~ 2026-12-20) 심의 통과 시안 분석",
+          "source": "admedical 자체 데이터",
+          "link": "https://www.admedical.co.kr/top20"
+        }
+      ]
+    },
     {
       "slug": "2026-12-25-medical-advertising-approval-analysis",
       "title": "의료광고 심의 통과 표현 분석",
