@@ -1,28 +1,32 @@
-// 문의 폼 → 관리자 Gmail로 발송 (Vercel serverless function).
-// 기존 /api/report.js 와 동일한 SMTP 환경변수(SMTP_USER / SMTP_PASS / REPORT_TO_EMAIL) 재사용.
+// 문의 폼 → 관리자 메일 발송 (Vercel serverless function).
+//
+// 메일 발송 경로 (2026-12-26 SMTP → Apps Script 릴레이로 이전):
+//   브라우저 → /api/contact → Google Apps Script 웹 앱(doPost) → 운영자 메일함(gkfla2@gmail.com)
+//   공용 Apps Script 프로젝트 「프리스카 무료신청 자동발송」 > contact_form.gs (site='admedical')
+//   - 기존 nodemailer/Gmail SMTP는 535-5.7.8 BadCredentials(SMTP_PASS 만료)로 실패해 걷어냈다.
+//   - APPS_SCRIPT_URL 은 서버 코드 상수에만 있고 브라우저(HTML/JS)에는 노출되지 않는다.
 //
 // 봇 방지 (2026-12-26 Cloudflare Turnstile·Origin 검사 추가):
 //   1. Cloudflare Turnstile — 프론트 위젯 토큰을 서버에서 siteverify 로 필수 검증 (실패 시 403).
 //   2. Honeypot — `website` 필드가 채워져 있으면 차단 (사람에게는 안 보이는 함정 필드).
 //   3. 작성 시간 — 페이지 로드(form_loaded_at) 후 3초 이내 제출은 차단.
 //   4. 요청 횟수 — 같은 IP 가 10분에 5번까지 (2026-11-02 추가).
-//      Gmail 발송 한도를 태우는 공격은 횟수 제한으로 막는다.
+//      메일 발송 한도를 태우는 공격은 횟수 제한으로 막는다.
 //   5. Origin/Referer 검사 — admedical.co.kr 에서 보낸 요청만 허용.
 //   6. Content-Type 검사 — application/json 만 허용.
 //
 // 시크릿: 환경변수 TURNSTILE_SECRET_KEY (Vercel 프로젝트 환경변수 — 리포지토리에 커밋 금지)
 
-import nodemailer from "nodemailer";
 import { publicLimit } from "../lib/guard.js";
 import { MIN_FILL_TIME_MS, originAllowed, verifyTurnstile } from "../lib/botguard.js";
 
-function escapeHtml(s) {
-    return String(s ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-}
+// 공용 Apps Script 웹 앱 (Evidence Room·Medical Pulse와 같은 배포 URL — 서버 상수, 브라우저 비노출)
+const APPS_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbzN12Ok4Skb9P7zAOCT__B2x8uxgAThNiFW2ekOx4wKcz0qaDD98o64RiT686Zp--zyoA/exec";
+const APPS_SCRIPT_SITE = "admedical";
+// 문의 폼에는 유형 선택이 없어 고정 유형으로 보낸다 → 메일 제목 "[AD Medical] 웹사이트 문의 — {이름}"
+const CONTACT_TOPIC = "웹사이트 문의";
+const CONTACT_PAGE = "https://www.admedical.co.kr/contact";
 
 export default async function handler(req, res) {
     if (req.method !== "POST") {
@@ -85,48 +89,35 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: "문의 내용이 너무 깁니다 (5000자 이하)." });
     }
 
-    const smtpUser = process.env.SMTP_USER;
-    const smtpPass = process.env.SMTP_PASS;
-    const toAddr = process.env.REPORT_TO_EMAIL || smtpUser;
-    if (!smtpUser || !smtpPass) {
-        return res.status(500).json({ error: "SMTP 환경변수가 설정되지 않았습니다." });
-    }
-
-    const subject = "admedical 문의 접수";
-    const html = `
-<!doctype html>
-<html><body style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:640px;margin:0 auto;padding:20px;color:#222;">
-    <h2 style="color:#2563eb;">📩 새 문의 도착</h2>
-    <table style="width:100%;border-collapse:collapse;">
-        <tr><td style="padding:6px 0;width:120px;color:#666;">이름</td><td><b>${escapeHtml(name)}</b></td></tr>
-        <tr><td style="padding:6px 0;color:#666;">이메일</td><td><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
-        <tr><td style="padding:6px 0;color:#666;">연락처</td><td>${escapeHtml(phone)}</td></tr>
-        <tr><td style="padding:6px 0;color:#666;">접수 시각</td><td>${new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" })}</td></tr>
-    </table>
-
-    <h3 style="margin-top:24px;">문의 내용</h3>
-    <pre style="background:#f1f5f9;border-left:4px solid #2563eb;padding:12px;border-radius:6px;white-space:pre-wrap;font-family:inherit;font-size:14px;">${escapeHtml(message)}</pre>
-
-    <p style="margin-top:24px;color:#888;font-size:12px;">
-        답신: 위 이메일 주소로 직접 회신하시면 문의자에게 전달됩니다.
-    </p>
-</body></html>`;
-
+    // ---------- Apps Script 메일 릴레이 ----------
     try {
-        const transporter = nodemailer.createTransport({
-            service: "gmail",
-            auth: { user: smtpUser, pass: smtpPass },
+        const upstream = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                site: APPS_SCRIPT_SITE,
+                name: String(name).trim().slice(0, 80),
+                email: String(email).trim().slice(0, 120),
+                phone: String(phone).trim().slice(0, 40),
+                topic: CONTACT_TOPIC,
+                message: String(message).trim().slice(0, 5000),
+                page: CONTACT_PAGE,
+            }),
+            redirect: "follow",
         });
-        await transporter.sendMail({
-            from: `"admedical" <${smtpUser}>`,
-            to: toAddr,
-            replyTo: String(email),
-            subject,
-            html,
-        });
-        return res.status(200).json({ ok: true });
+        let result = null;
+        try {
+            result = await upstream.json();
+        } catch (e) {
+            result = null;
+        }
+        if (upstream.ok && result && result.success === true) {
+            return res.status(200).json({ ok: true });
+        }
+        console.error("[contact] apps script relay failed:", upstream.status, result);
+        return res.status(500).json({ error: "메일 발송 실패" });
     } catch (err) {
-        console.error("[contact] send mail failed:", err);
+        console.error("[contact] apps script relay error:", err);
         return res.status(500).json({ error: "메일 발송 실패" });
     }
 }
