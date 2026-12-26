@@ -65,35 +65,27 @@ def supabase_max_review_num(sb) -> int | None:
 
 
 def run_collector(seed_hint: int | None) -> None:
-    """collector.main 을 직접 호출하는 대신 필요한 부분만 인라인 실행."""
+    """Supabase 최대 심의번호 다음 번호부터 collector.collect_new 로 신규 시안을 내려받는다.
+
+    2026-12-23 사이트 개편 이후 조회 API(api.kma.org/graphql)는 IP당 60초 10회 한도가
+    있다. collector.RateGate 가 응답 헤더를 보며 간격을 지키므로 여기서 따로 sleep 하지 않는다.
+    한 번에 밀린 만큼(며칠치) 따라잡아야 하므로 시도 한도를 넉넉히 잡는다.
+    """
     log = collector.setup_logging()
-    if seed_hint is not None:
-        seed = seed_hint
-    else:
-        seed = supabase_max_review_num(db())
-    if seed is None:
+    if seed_hint is None:
+        seed_hint = supabase_max_review_num(db())
+    if seed_hint is None:
         log.warning("seed 미확인 — collector 스킵")
         return
-    seed += 1
+    seed = seed_hint + 1
     log.info(f"수집 시작: seed={seed}, 저장={TMP_DIR}")
 
     session = collector.make_session()
-    miss_streak = 0
-    miss_limit = 15
-    max_attempts = 250
-    for i in range(max_attempts):
-        num = seed + i
-        status = collector.process_one(session, num, log)
-        if status == "hit":
-            miss_streak = 0
-        else:
-            miss_streak += 1
-            log.info(f"[{num}] miss (streak {miss_streak}/{miss_limit})")
-        if miss_streak >= miss_limit:
-            log.info(f"종료(연속 미스 {miss_limit}회 도달)")
-            break
-        # 부드러운 rate limit
-        time.sleep(1.0 + (0.5 * (i % 3)))
+    collector.collect_new(
+        session, log, seed,
+        miss_limit=int(os.environ.get("ADMEDICAL_MISS_LIMIT", "15")),
+        max_attempts=int(os.environ.get("ADMEDICAL_MAX_ATTEMPTS", "300")),
+    )
 
 
 # ---------- 2. OCR + Supabase upload ----------

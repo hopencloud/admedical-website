@@ -201,6 +201,16 @@ push 재시도 루프는 손대지 않았다. 러너가 일회용이라 그 구�
 동영상·음성(mp4/mp3)은 OCR 대상이 아니라 DB 에 행조차 없다. 기본으로 남기며
 `--include-media` 를 줘야 지운다.
 
+## 2026-12-23 사이트 개편 — 조회 API 가 바뀌었다
+`admedical.org` 가 Next.js 기반으로 새로 만들어지면서 옛 조회 엔드포인트가 사라졌다.
+- 옛: `www.admedical.org/application/approval_confirm_proc.do` (POST `approval_num`) → 지금은 307 로 `/auth/login-method/` 에 보내 HTML 이 온다.
+- 새: 공개 "승인광고확인" 페이지 `https://admedical.org/approval-check/` 가 쓰는 GraphQL `POST https://api.kma.org/graphql`, query `AdReviewApprovedAdCheck(input: {approvalSeq: "<심의번호 뒤 숫자>"})`.
+  시안 이미지는 `GET https://api.kma.org/api/ad-review/public/approved-ad/{승인번호}/{페이지}?n={datePart}&v={imageVersion}` (Content-Type 이 png 또는 jpeg — 확장자는 응답 헤더로 정한다).
+- 조회 API 는 **IP 당 60초 10회** 제한 (`X-Ratelimit-Limit: 10`). 넘기면 HTTP 200 + `ok:false` "요청이 많습니다…".
+  `collector.RateGate` 가 응답 헤더를 보며 약 6.6초 간격으로 조회한다 (`ADMEDICAL_API_INTERVAL` 로 조정). 이미지 다운로드는 이 한도에 잡히지 않는다.
+- 같은 번호에 승인 광고가 여러 건일 수 있고(최대 10건 표시, `truncated`), `expired:true` 면 유효기간 만료다. 시안 이미지가 없고 동영상·음성만 있으면 `skip`(수집은 계속).
+- `collector.collect_new()` 가 수집 루프의 한 곳이다 (`collector.py` main 과 `cloud_pipeline.py` 모두 이걸 쓴다).
+
 ## 수집은 왜 맥북에서만 도는가 (2026-08-02 확인)
 `admedical.org` 는 **데이터센터 IP 대역을 통째로 차단**한다. 국가 차단이 아니다.
 직접 측정한 결과:
