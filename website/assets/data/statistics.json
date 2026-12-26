@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-26T07:07:51.679410+09:00",
+  "generated_at": "2026-12-26T15:32:24.661685+09:00",
   "yesterday": {
-    "date": "2026-12-22",
-    "count": 102,
+    "date": "2026-12-24",
+    "count": 26,
     "pending": true
   },
   "this_week": {
     "start": "2026-12-21",
     "end": "2026-12-26",
-    "count": 179
+    "count": 284
   },
   "this_month": {
     "start": "2026-12-01",
     "end": "2026-12-26",
-    "count": 1419
+    "count": 1524
   },
   "last_week": {
     "start": "2026-12-14",
@@ -30,9 +30,9 @@
     "prev_count": 1498
   },
   "total": {
-    "count": 21676,
+    "count": 21781,
     "first_date": "2025-12-12",
-    "last_date": "2026-12-22"
+    "last_date": "2026-12-24"
   },
   "chart_30d": [
     {
@@ -159,11 +159,13 @@
     },
     {
       "date": "2026-12-23",
-      "count": 0
+      "count": 79,
+      "last_review_no": "261223-중-226253"
     },
     {
       "date": "2026-12-24",
-      "count": 0
+      "count": 26,
+      "last_review_no": "261224-중-226293"
     },
     {
       "date": "2026-12-25",
