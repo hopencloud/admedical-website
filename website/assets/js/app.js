@@ -391,8 +391,17 @@ function openReportModal({ display, text, reviewNum }) {
     modal.dataset.reviewNum = reviewNum;
     modal.dataset.display = display;
     modal.dataset.text = text;
+    // 봇 방지: 모달이 열린 시각 (서버에서 3초 미만 제출은 차단)
+    modal.dataset.loadedAt = String(Date.now());
     modal.classList.remove("hidden");
+    resetReportTurnstile();
     setTimeout(() => document.getElementById("report-reason").focus(), 50);
+}
+
+function resetReportTurnstile() {
+    if (window.turnstile && typeof window.turnstile.reset === "function") {
+        try { window.turnstile.reset(); } catch (e) {}
+    }
 }
 
 function closeReportModal() {
@@ -421,6 +430,8 @@ document.getElementById("report-submit").addEventListener("click", async () => {
     statusEl.className = "text-sm text-gray-600";
 
     try {
+        const websiteEl = document.getElementById("report-website");
+        const turnstileEl = document.querySelector('#report-modal [name="cf-turnstile-response"]');
         const r = await fetch("/api/report", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -429,6 +440,10 @@ document.getElementById("report-submit").addEventListener("click", async () => {
                 review_num: parseInt(modal.dataset.reviewNum, 10),
                 ocr_text: modal.dataset.text,
                 reason,
+                /* 봇 방지 필드 */
+                website: websiteEl ? websiteEl.value : "",
+                loaded_at: modal.dataset.loadedAt || "",
+                turnstile_token: turnstileEl ? turnstileEl.value : "",
             }),
         });
         if (r.ok) {
@@ -443,6 +458,10 @@ document.getElementById("report-submit").addEventListener("click", async () => {
     } catch (e) {
         statusEl.textContent = "네트워크 오류: " + e.message;
         statusEl.className = "text-sm text-red-700";
+    } finally {
+        // Turnstile 토큰은 1회용 — 다음 제출을 위해 초기화하고 열린 시각을 갱신한다.
+        modal.dataset.loadedAt = String(Date.now());
+        resetReportTurnstile();
     }
 });
 

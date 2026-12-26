@@ -390,6 +390,13 @@
                           placeholder="예: 'OOO병원' 병원명이 노출됨, 의사명이 노출됨, 광고 문구가 잘못 표시됨"
                           class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"></textarea>
             </div>
+            <!-- 봇 방지: 허니팟(사람은 빈 값) + Cloudflare Turnstile -->
+            <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;height:0;width:0;overflow:hidden;">
+                <label>웹사이트 (입력 마세요)
+                    <input id="report-website" type="text" tabindex="-1" autocomplete="off" value="">
+                </label>
+            </div>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAHCSzP2V9zSMQhc5" data-theme="light" data-language="ko" data-action="report"></div>
             <p id="report-status" class="text-sm"></p>
         </div>
         <div class="flex gap-2 mt-5">
@@ -405,8 +412,9 @@
     </div>
 </div>
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="/assets/js/config.js?v=20260804a"></script>
-<script src="/assets/js/app.js?v=20260804a"></script>
+<script src="/assets/js/app.js?v=20261226a"></script>
 <script src="/assets/js/site.js?v=20260804a"></script>
 <script src="/assets/js/ads.js?v=20260804a" defer></script>
 

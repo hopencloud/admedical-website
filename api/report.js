@@ -13,8 +13,16 @@
 //     그대로 썼는데, 그러면 공격자가 Host 를 바꿔 보내 관리자가 받는 메일에
 //     공격자 사이트 링크를 박을 수 있다(피싱). 상수나 환경변수만 쓴다.
 
+// 봇 방지 (2026-12-26 Cloudflare Turnstile 추가):
+//   · Cloudflare Turnstile — 프론트 위젯 토큰을 서버에서 siteverify 로 필수 검증 (실패 시 403)
+//   · Honeypot — `website` 필드가 채워져 있으면 성공처럼 응답하고 메일을 보내지 않는다.
+//   · 작성 시간 — 모달이 열린 시각(loaded_at) 후 3초 미만 제출은 403.
+//   · Origin/Referer 검사 + application/json Content-Type 만 허용.
+//   · 기존 IP 횟수 제한(10분에 5번) 유지.
+
 import nodemailer from "nodemailer";
 import { publicLimit, clamp } from "../lib/guard.js";
+import { MIN_FILL_TIME_MS, originAllowed, verifyTurnstile } from "../lib/botguard.js";
 
 // 메일 본문 링크에 쓸 도메인. 요청 헤더는 신뢰하지 않는다.
 const SITE_ORIGIN = process.env.PUBLIC_SITE_URL || "https://www.admedical.co.kr";
@@ -38,9 +46,40 @@ export default async function handler(req, res) {
         return res.status(405).json({ error: "POST only" });
     }
 
+    // ---------- 봇 방지 (2026-12-26) ----------
+    const contentType = String(req.headers["content-type"] || "").toLowerCase();
+    if (!contentType.includes("application/json")) {
+        return res.status(415).json({ error: "Content-Type application/json 만 허용" });
+    }
+    if (!originAllowed(req)) {
+        return res.status(403).json({ error: "허용되지 않은 출처의 요청입니다." });
+    }
+
     if (!(await publicLimit(req, res, "report"))) return;
 
     const body = req.body || {};
+    // Honeypot: 봇이 자동으로 채우는 필드. 채워져 있으면 성공처럼 응답하고 끝낸다.
+    if (body.website && String(body.website).trim().length > 0) {
+        return res.status(200).json({ ok: true });
+    }
+    // 작성 시간 — 모달이 열린 시각(loaded_at) 후 3초 미만 제출은 차단
+    const loadedAtNum = Number(body.loaded_at);
+    if (!Number.isFinite(loadedAtNum) || loadedAtNum <= 0) {
+        return res.status(400).json({ error: "잘못된 요청입니다. 다시 시도해주세요." });
+    }
+    const elapsed = Date.now() - loadedAtNum;
+    if (elapsed < MIN_FILL_TIME_MS || elapsed > 24 * 60 * 60 * 1000) {
+        return res.status(403).json({ error: "너무 빠르게 제출되었습니다. 잠시 후 다시 시도해주세요." });
+    }
+    // Cloudflare Turnstile 토큰 필수 검증
+    const turnstile = await verifyTurnstile(req, body.turnstile_token, "report");
+    if (!turnstile.ok) {
+        if (turnstile.reason === "server") {
+            return res.status(500).json({ error: "보안 확인 설정이 완료되지 않았습니다." });
+        }
+        return res.status(403).json({ error: "보안 확인(Turnstile)에 실패했습니다. 다시 시도해주세요." });
+    }
+
     const reviewNum = Number(body.review_num);
     const display = clamp(body.review_no_display, MAX_DISPLAY).trim();
     const reason = clamp(body.reason, MAX_REASON).trim();

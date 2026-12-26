@@ -265,6 +265,9 @@
         <!-- 봇 방지 2: 페이지 로드 시각 (서버에서 < 3초면 봇으로 간주) -->
         <input id="cf-loaded-at" name="loaded_at" type="hidden" value="">
 
+        <!-- 봇 방지 3: Cloudflare Turnstile — 서버(/api/contact)가 siteverify 로 토큰을 필수 검증 -->
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAHCSzP2V9zSMQhc5" data-theme="light" data-language="ko" data-action="contact"></div>
+
         <div>
             <button id="cf-submit" type="submit"
                     class="w-full px-5 py-3 bg-brand-600 text-white rounded-xl font-semibold hover:bg-brand-700 transition disabled:opacity-50 disabled:cursor-not-allowed">
@@ -342,6 +345,7 @@
     form.addEventListener("submit", async (e) => {
         e.preventDefault();
 
+        const turnstileField = form.querySelector('[name="cf-turnstile-response"]');
         const data = {
             name:      document.getElementById("cf-name").value.trim(),
             phone:     document.getElementById("cf-phone").value.trim(),
@@ -350,6 +354,7 @@
             // 봇 방지 필드
             website:   document.getElementById("cf-website").value,    // 허니팟 (사람은 빈 값)
             loaded_at: loadedAtField.value,                            // 페이지 열린 시각
+            turnstile_token: turnstileField ? turnstileField.value : "", // Cloudflare Turnstile 토큰
         };
 
         statusEl.className = "mt-3 text-sm text-center text-slate-600";
@@ -378,10 +383,15 @@
             statusEl.textContent = "네트워크 오류: " + err.message;
         } finally {
             submitBtn.disabled = false;
+            /* Turnstile 토큰은 1회용 — 다음 제출을 위해 위젯을 초기화한다. */
+            if (window.turnstile && typeof window.turnstile.reset === "function") {
+                try { window.turnstile.reset(); } catch (err) {}
+            }
         }
     });
 })();
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="/assets/js/site.js?v=20260804a"></script>
 </body>
 </html>
