@@ -399,12 +399,6 @@ function openReportModal({ display, text, reviewNum }) {
     setTimeout(() => document.getElementById("report-reason").focus(), 50);
 }
 
-function resetReportTurnstile() {
-    if (window.turnstile && typeof window.turnstile.reset === "function") {
-        try { window.turnstile.reset(); } catch (e) {}
-    }
-}
-
 function closeReportModal() {
     document.getElementById("report-modal").classList.add("hidden");
 }
@@ -460,9 +454,10 @@ document.getElementById("report-submit").addEventListener("click", async () => {
         statusEl.textContent = "네트워크 오류: " + e.message;
         statusEl.className = "text-sm text-red-700";
     } finally {
-        // Turnstile 토큰은 1회용 — 다음 제출을 위해 초기화하고 열린 시각을 갱신한다.
+        // Turnstile 은 reset 하지 않는다 — 페이지 로드 때 받아 둔 토큰을 그대로 유지한다.
+        // reset 하면 새 챌린지가 풀리지 않아 재시도가 막힌다 — 페이지 로드 때 받아 둔 토큰을 그대로 쓴다.
+        // 성공·실패 후 토큰 재발급이 필요하면 페이지를 새로고침하면 된다.
         modal.dataset.loadedAt = String(Date.now());
-        resetReportTurnstile();
     }
 });
 
