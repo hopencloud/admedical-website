@@ -31,6 +31,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -45,6 +46,45 @@ BASE_URL = "https://www.admedical.co.kr"
 MIN_INTERVAL_DAYS = 28
 # 고정 각도 식별자.
 ANGLE_KEY = "monthly-trend"
+
+
+def is_data_story_post(post: dict) -> bool:
+    """색인 항목이 자체 집계 기사인가. angle_key 가 있거나 출처가 전부 자체 데이터."""
+    if post.get("angle_key"):
+        return True
+    srcs = post.get("sources") or []
+    return bool(srcs) and all(
+        (s.get("source") or "").startswith("admedical 자체")
+        or str(s.get("link") or "").rstrip("/") == f"{BASE_URL}/top20"
+        for s in srcs)
+
+
+def last_data_story_date(posts: list[dict]) -> str | None:
+    """가장 최근 자체 집계 기사의 발행일(YYYY-MM-DD). 없으면 None."""
+    ordered = sorted(posts, key=lambda p: p.get("published_at") or f'{p.get("date", "")}T00:00:00+09:00',
+                     reverse=True)
+    for p in ordered:
+        if is_data_story_post(p) and p.get("date"):
+            return p["date"]
+    return None
+
+
+def data_story_due(posts: list[dict], today=None) -> bool:
+    """오늘 자체 집계 기사를 써도 되는가 — 월 1회(28일) 간격 + 환경변수 스위치.
+
+    NEWS_ALLOW_DATA_STORY=false 면 아예 쓰지 않는다.
+    """
+    if os.getenv("NEWS_ALLOW_DATA_STORY", "true").strip().lower() in ("0", "false", "no", "off"):
+        return False
+    last = last_data_story_date(posts)
+    if not last:
+        return True
+    try:
+        last_d = datetime.strptime(last, "%Y-%m-%d").date()
+    except ValueError:
+        return True
+    today = today or datetime.now(KST).date()
+    return (today - last_d).days >= MIN_INTERVAL_DAYS
 
 
 def _load(name: str) -> dict:

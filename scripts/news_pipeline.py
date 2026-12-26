@@ -211,38 +211,11 @@ def sort_key(post: dict) -> str:
     return post.get("published_at") or f'{post["date"]}T00:00:00+09:00'
 
 
-def is_data_story_post(post: dict) -> bool:
-    """색인 항목이 자체 집계 기사인가. angle_key 가 있거나 출처가 전부 자체 데이터."""
-    if post.get("angle_key"):
-        return True
-    srcs = post.get("sources") or []
-    return bool(srcs) and all(
-        (s.get("source") or "").startswith("admedical 자체")
-        or str(s.get("link") or "").rstrip("/") == "https://www.admedical.co.kr/top20"
-        for s in srcs)
-
-
-def last_data_story_date(posts: list[dict]) -> str | None:
-    """가장 최근 자체 집계 기사의 발행일(YYYY-MM-DD). 없으면 None."""
-    for p in sorted(posts, key=sort_key, reverse=True):
-        if is_data_story_post(p) and p.get("date"):
-            return p["date"]
-    return None
-
-
-def data_story_due(posts: list[dict], today: date | None = None) -> bool:
-    """오늘 자체 집계 기사를 써도 되는가 — 월 1회(28일) 간격 + 환경변수 스위치."""
-    if os.getenv("NEWS_ALLOW_DATA_STORY", "true").strip().lower() in ("0", "false", "no", "off"):
-        return False
-    last = last_data_story_date(posts)
-    if not last:
-        return True
-    try:
-        last_d = date.fromisoformat(last)
-    except ValueError:
-        return True
-    today = today or datetime.now(KST).date()
-    return (today - last_d).days >= DATA_STORY_MIN_INTERVAL_DAYS
+# 2026-12-26 P0 개편 — 자체 집계 기사 정책은 news_data_story 쪽에 모아 두었다.
+# (validate_site 가 CI 에서 news_pipeline 의 무거운 의존성 없이도 검사할 수 있게)
+is_data_story_post = news_data_story.is_data_story_post
+last_data_story_date = news_data_story.last_data_story_date
+data_story_due = news_data_story.data_story_due
 
 
 def top_expressions() -> list[str]:

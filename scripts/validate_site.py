@@ -454,16 +454,15 @@ def check_data_story_angles() -> None:
     애드센스 '가치가 별로 없는 콘텐츠' 반려의 핵심 원인이었다.
     이제 검사할 것은:
       1) build_topic 이 고정 각도(ANGLE_KEY) 하나만 내고, angle_key 를 갖는가
-      2) news_pipeline.data_story_due 가 28일 간격을 강제하는가
+      2) news_data_story.data_story_due 가 28일 간격을 강제하는가
          (오늘 쓴 직후 = False, 28일 뒤 = True)
       3) 2026-12-27 이후 발행분에 자체 집계 기사가 28일 안에 다시 나오지 않았는가
     """
     sys.path.insert(0, str(ROOT / "scripts"))
     try:
         import news_data_story
-        import news_pipeline
     except Exception as e:
-        fail("자체 집계 각도", f"news_data_story/news_pipeline 을 읽을 수 없음: {e}")
+        fail("자체 집계 각도", f"news_data_story 를 읽을 수 없음: {e}")
         return
 
     topic = news_data_story.build_topic([])
@@ -487,10 +486,10 @@ def check_data_story_angles() -> None:
 
     today = datetime.now(KST).date()
     sample = [{"date": today.isoformat(), "angle_key": key}]
-    if news_pipeline.data_story_due(sample, today):
+    if news_data_story.data_story_due(sample, today):
         fail("자체 집계 간격", "오늘 자체 집계 기사를 쓴 직후인데도 data_story_due 가 True 입니다")
         return
-    if not news_pipeline.data_story_due(sample, today + timedelta(days=interval)):
+    if not news_data_story.data_story_due(sample, today + timedelta(days=interval)):
         fail("자체 집계 간격", f"{interval}일 뒤인데도 data_story_due 가 False 입니다")
         return
 
@@ -501,7 +500,7 @@ def check_data_story_angles() -> None:
         posts = []
     cutoff = date(2026, 12, 27)   # 2026-12-26 P0 정리 이후 발행분만 본다 (유산 기사는 예외)
     ds = sorted(date.fromisoformat(p["date"]) for p in posts
-                if news_pipeline.is_data_story_post(p) and p.get("date")
+                if news_data_story.is_data_story_post(p) and p.get("date")
                 and date.fromisoformat(p["date"]) >= cutoff)
     for a, b in zip(ds, ds[1:]):
         if (b - a).days < interval:
