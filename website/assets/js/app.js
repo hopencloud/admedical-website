@@ -394,45 +394,14 @@ function openReportModal({ display, text, reviewNum }) {
     // 봇 방지: 모달이 열린 시각 (서버에서 3초 미만 제출은 차단)
     modal.dataset.loadedAt = String(Date.now());
     modal.classList.remove("hidden");
-    // 모달이 화면에 그려진 뒤(레이아웃 완료 후) Turnstile 을 렌더/리셋한다.
-    // 숨김(display:none) 상태나 같은 틱에서 render 하면 위젯이 "확인 중"에 멈춘다.
-    requestAnimationFrame(() => requestAnimationFrame(() => ensureReportTurnstile()));
+    // 여기서 Turnstile 을 reset 하지 않는다. 페이지 로드 때 자동 렌더로 받아 둔 토큰을 그대로 쓴다.
+    // (모달을 열 때 reset 하면 일부 환경에서 새 챌린지가 풀리지 않아 제보가 막힌다)
     setTimeout(() => document.getElementById("report-reason").focus(), 50);
-}
-
-// 오류 제보 모달의 Turnstile 은 모달을 열 때 명시적으로 렌더한다.
-// (숨겨진 컨테이너에서 자동 렌더된 위젯은 reset() 후 다시 풀리지 않는다)
-let reportTurnstileWidgetId = null;
-let reportTurnstileRetry = null;
-
-function ensureReportTurnstile() {
-    const el = document.getElementById("report-turnstile");
-    if (!el) return;
-    if (!window.turnstile || typeof window.turnstile.render !== "function") {
-        if (!reportTurnstileRetry) {
-            reportTurnstileRetry = setTimeout(() => { reportTurnstileRetry = null; ensureReportTurnstile(); }, 300);
-        }
-        return;
-    }
-    if (reportTurnstileWidgetId === null) {
-        try {
-            reportTurnstileWidgetId = window.turnstile.render(el, {
-                sitekey: el.dataset.sitekey,
-                action: "report",
-                theme: el.dataset.theme || "light",
-                language: el.dataset.language || "ko",
-            });
-        } catch (e) {}
-    } else {
-        try { window.turnstile.reset(reportTurnstileWidgetId); } catch (e) {}
-    }
 }
 
 function resetReportTurnstile() {
     if (window.turnstile && typeof window.turnstile.reset === "function") {
-        try {
-            if (reportTurnstileWidgetId !== null) window.turnstile.reset(reportTurnstileWidgetId);
-        } catch (e) {}
+        try { window.turnstile.reset(); } catch (e) {}
     }
 }
 
