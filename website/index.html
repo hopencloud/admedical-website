@@ -396,7 +396,8 @@
                     <input id="report-website" type="text" tabindex="-1" autocomplete="off" value="">
                 </label>
             </div>
-            <div class="cf-turnstile" data-sitekey="0x4AAAAAAHCSzP2V9zSMQhc5" data-theme="light" data-language="ko" data-action="report"></div>
+            <!-- Turnstile 은 모달이 열릴 때 app.js 가 명시적으로 렌더한다(숨긴 상태 자동 렌더는 reset 후 풀리지 않음) -->
+            <div id="report-turnstile" data-sitekey="0x4AAAAAAHCSzP2V9zSMQhc5" data-theme="light" data-language="ko"></div>
             <p id="report-status" class="text-sm"></p>
         </div>
         <div class="flex gap-2 mt-5">
@@ -414,7 +415,7 @@
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="/assets/js/config.js?v=20260804a"></script>
-<script src="/assets/js/app.js?v=20261226a"></script>
+<script src="/assets/js/app.js?v=20261226b"></script>
 <script src="/assets/js/site.js?v=20260804a"></script>
 <script src="/assets/js/ads.js?v=20260804a" defer></script>
 

@@ -394,13 +394,43 @@ function openReportModal({ display, text, reviewNum }) {
     // 봇 방지: 모달이 열린 시각 (서버에서 3초 미만 제출은 차단)
     modal.dataset.loadedAt = String(Date.now());
     modal.classList.remove("hidden");
-    resetReportTurnstile();
+    ensureReportTurnstile();
     setTimeout(() => document.getElementById("report-reason").focus(), 50);
+}
+
+// 오류 제보 모달의 Turnstile 은 모달을 열 때 명시적으로 렌더한다.
+// (숨겨진 컨테이너에서 자동 렌더된 위젯은 reset() 후 다시 풀리지 않는다)
+let reportTurnstileWidgetId = null;
+let reportTurnstileRetry = null;
+
+function ensureReportTurnstile() {
+    const el = document.getElementById("report-turnstile");
+    if (!el) return;
+    if (!window.turnstile || typeof window.turnstile.render !== "function") {
+        if (!reportTurnstileRetry) {
+            reportTurnstileRetry = setTimeout(() => { reportTurnstileRetry = null; ensureReportTurnstile(); }, 300);
+        }
+        return;
+    }
+    if (reportTurnstileWidgetId === null) {
+        try {
+            reportTurnstileWidgetId = window.turnstile.render(el, {
+                sitekey: el.dataset.sitekey,
+                action: "report",
+                theme: el.dataset.theme || "light",
+                language: el.dataset.language || "ko",
+            });
+        } catch (e) {}
+    } else {
+        try { window.turnstile.reset(reportTurnstileWidgetId); } catch (e) {}
+    }
 }
 
 function resetReportTurnstile() {
     if (window.turnstile && typeof window.turnstile.reset === "function") {
-        try { window.turnstile.reset(); } catch (e) {}
+        try {
+            if (reportTurnstileWidgetId !== null) window.turnstile.reset(reportTurnstileWidgetId);
+        } catch (e) {}
     }
 }
 
