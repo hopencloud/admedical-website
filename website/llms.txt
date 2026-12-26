@@ -25,7 +25,7 @@
 ## 주요 페이지
 
 - [홈 — 키워드 검색과 통계 대시보드](https://www.admedical.co.kr/)
-- [의료광고 인사이트 — 규제·정책 동향 브리핑 (매주 월요일 갱신)](https://www.admedical.co.kr/news)
+- [의료광고 인사이트 — 규제·정책 동향 브리핑 (수시 갱신)](https://www.admedical.co.kr/news)
 - [심의통과 TOP 20 키워드](https://www.admedical.co.kr/top20)
 - [의료광고심의란?](https://www.admedical.co.kr/guide/about-review)
 - [심의 신청 방법](https://www.admedical.co.kr/guide/application)
@@ -34,6 +34,7 @@
 - [의료광고 금지 표현과 대안](https://www.admedical.co.kr/guide/forbidden-expressions)
 - [심의번호 읽는 법](https://www.admedical.co.kr/guide/review-number)
 - [의료광고 FAQ 30선](https://www.admedical.co.kr/guide/faq)
+- [편집·검증 기준](https://www.admedical.co.kr/editorial)
 - [서비스 소개](https://www.admedical.co.kr/about)
 
 ## 기계 판독용
@@ -50,4 +51,5 @@
 
 ## 문의
 
-https://www.admedical.co.kr/contact
+- 이메일: contact@admedical.co.kr
+- https://www.admedical.co.kr/contact

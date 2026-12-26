@@ -42,6 +42,11 @@ SKIP_NAMES = {
 }
 SKIP_DIRS = {"admin"}          # 관리자 페이지는 noindex 영역
 
+# 2026-12-26 P0: 뉴스 자동발행 중단 (news-daily 워크플로 disable, 자체 집계는 월 1회로 제한).
+# 매일 1편 발행을 전제로 한 "기사 공백·신선도" 검사는 중단 중에는 경고만 남긴다.
+# 자동발행을 다시 켜면 False 로 되돌릴 것.
+NEWS_AUTOPUBLISH_PAUSED = True
+
 failures: list[str] = []
 warnings: list[str] = []
 
@@ -283,7 +288,10 @@ def check_sitemap() -> None:
         fail("사이트맵", f"중복 URL: {sorted(dupes)[:3]}")
 
     # 실제 파일이 있는 공개 페이지가 사이트맵에 빠지지 않았는지
+    # (2026-12-26 P0: noindex 페이지 — keywords/*, questions/* — 는 사이트맵에 넣지 않는 것이 정책이다)
     for p in public_pages():
+        if 'name="robots" content="noindex' in p.read_text(encoding="utf-8"):
+            continue
         slug = rel(p).removesuffix(".html").removesuffix("/index")
         url = f"{BASE_URL}/" if slug in ("index", "") else f"{BASE_URL}/{slug}"
         if url not in locs:
@@ -413,6 +421,8 @@ def check_news_day_gaps(posts: list[dict]) -> None:
     이미 지난 구멍은 메울 수 없으므로 경고로 둔다. 실패로 하면 과거의
     구멍 하나가 이후 모든 배포를 영구히 막는다.
     """
+    if NEWS_AUTOPUBLISH_PAUSED:
+        return
     days = sorted({p["date"] for p in posts if p.get("date")}, reverse=True)[:14]
     if len(days) < 3:
         return
@@ -437,93 +447,68 @@ def check_news_day_gaps(posts: list[dict]) -> None:
 
 
 def check_data_story_angles() -> None:
-    """자체 집계 기사의 각도가 날짜마다 제대로 돌아가는지.
+    """자체 집계 기사 정책 — 2026-12-26 P0 개편: 월 1회(28일 간격) · 고정 각도 1종.
 
-    2026-11-24 에 '진료과 비교' 각도가 주제문-제목 유사도(0.28)에 걸려 버려지고,
-    대타로 고른 외부 뉴스가 반려돼 그날 0편이 됐다. 같은 메커니즘으로 2026-10-09~26
-    에 17일 내리 0편이 나간 적이 있다. 자체 집계는 제목이 아니라 **각도**로만
-    중복을 판정해야 하고, 그러려면 각도가 1) 고유 식별자를 갖고 2) 날마다 달라야 한다.
+    예전에는 5개 각도(riser/dept-focus/weekly-count/top-expressions/dept-compare)를
+    날마다 돌려쓰며 같은 주간 데이터를 여러 편으로 재발행했다. 그 템플릿 기사 66편이
+    애드센스 '가치가 별로 없는 콘텐츠' 반려의 핵심 원인이었다.
+    이제 검사할 것은:
+      1) build_topic 이 고정 각도(ANGLE_KEY) 하나만 내고, angle_key 를 갖는가
+      2) news_pipeline.data_story_due 가 28일 간격을 강제하는가
+         (오늘 쓴 직후 = False, 28일 뒤 = True)
+      3) 2026-12-27 이후 발행분에 자체 집계 기사가 28일 안에 다시 나오지 않았는가
     """
     sys.path.insert(0, str(ROOT / "scripts"))
     try:
         import news_data_story
+        import news_pipeline
     except Exception as e:
-        fail("자체 집계 각도", f"news_data_story 를 읽을 수 없음: {e}")
+        fail("자체 집계 각도", f"news_data_story/news_pipeline 을 읽을 수 없음: {e}")
         return
 
-    # 발행분에 쌓인 각도를 그대로 넘겨야 실제 동작을 검사하는 것이 된다.
-    # 인자 없이 부르면 날짜 회전만 타므로, 바로 이 버그(각도 개수가 변하면
-    # 격일로 같은 각도가 돌아온다)를 못 잡는다.
+    topic = news_data_story.build_topic([])
+    if not topic:
+        warn("자체 집계 각도", "build_topic 이 주제를 만들지 못했습니다 "
+                              "(weekly_top20 10개 미만 또는 진료과 집계 없음)")
+        return
+    key = topic.get("angle_key")
+    if not key:
+        fail("자체 집계 각도", "build_topic 결과에 angle_key 가 없습니다")
+        return
+    fixed = getattr(news_data_story, "ANGLE_KEY", key)
+    if key != fixed:
+        fail("자체 집계 각도", f"각도가 고정 ANGLE_KEY({fixed}) 가 아닙니다: {key}")
+        return
+
+    interval = getattr(news_data_story, "MIN_INTERVAL_DAYS", 0)
+    if interval < 28:
+        fail("자체 집계 간격", f"MIN_INTERVAL_DAYS={interval} — 월 1회(28일) 이상이어야 합니다")
+        return
+
+    today = datetime.now(KST).date()
+    sample = [{"date": today.isoformat(), "angle_key": key}]
+    if news_pipeline.data_story_due(sample, today):
+        fail("자체 집계 간격", "오늘 자체 집계 기사를 쓴 직후인데도 data_story_due 가 True 입니다")
+        return
+    if not news_pipeline.data_story_due(sample, today + timedelta(days=interval)):
+        fail("자체 집계 간격", f"{interval}일 뒤인데도 data_story_due 가 False 입니다")
+        return
+
     try:
-        import news_pipeline
-        idx = json.loads((WEB / "assets" / "data" / "news-index.json")
-                         .read_text(encoding="utf-8"))
-        history = [x.get("angle_key") for x
-                   in sorted(idx.get("posts", []), key=news_pipeline.sort_key,
-                             reverse=True)
-                   if x.get("angle_key")]
+        idx = json.loads((WEB / "assets" / "data" / "news-index.json").read_text(encoding="utf-8"))
+        posts = idx.get("posts", [])
     except Exception:
-        history = []
-
-    published = list(history[:8])   # 실제 발행된 각도 (최신이 앞)
-
-    seen = []
-    real = news_data_story.datetime
-    for i in range(14):
-        day = datetime.now(KST).date() + timedelta(days=i)
-
-        class _Fixed:
-            @staticmethod
-            def now(tz=None):
-                return real(day.year, day.month, day.day, 9, 0,
-                            tzinfo=real.now(KST).tzinfo)
-
-        news_data_story.datetime = _Fixed
-        try:
-            topic = news_data_story.build_topic(history[:10])
-        finally:
-            news_data_story.datetime = real
-
-        if not topic:
-            # 실패로 다루지 않는다. 주제를 못 만드는 건 데이터가 모자란 상태일 뿐이고,
-            # 여기서 fail 하면 멀쩡한 기사의 배포까지 막는다 — 막으려던 '조용한 0편'
-            # 을 검사가 직접 만들어 내는 셈이다. 외부 뉴스로도 발행할 수 있다.
-            warn("자체 집계 각도", f"{day} 에 쓸 자체 집계 주제가 없습니다 "
-                                   f"(weekly_top20 10개 미만이거나 진료과 집계 없음) — "
-                                   f"그날은 외부 뉴스로 넘어갑니다")
+        posts = []
+    cutoff = date(2026, 12, 27)   # 2026-12-26 P0 정리 이후 발행분만 본다 (유산 기사는 예외)
+    ds = sorted(date.fromisoformat(p["date"]) for p in posts
+                if news_pipeline.is_data_story_post(p) and p.get("date")
+                and date.fromisoformat(p["date"]) >= cutoff)
+    for a, b in zip(ds, ds[1:]):
+        if (b - a).days < interval:
+            fail("자체 집계 간격",
+                 f"{a} · {b} 자체 집계 기사 간격이 {(b - a).days}일 — "
+                 f"월 1회({interval}일) 정책 위반")
             return
-        key = topic.get("angle_key")
-        if not key:
-            fail("자체 집계 각도", f"{day} 주제에 angle_key 가 없습니다 — "
-                                   f"각도로 중복을 판정할 수 없습니다")
-            return
-        seen.append(key)
-        history.insert(0, key)
-
-    for a, b in zip(seen, seen[1:]):
-        if a == b:
-            fail("자체 집계 각도",
-                 f"연이은 이틀이 같은 각도({a})입니다 — 각도 회전이 깨졌습니다")
-            return
-    # 앞을 내다보는 검사만으로는 부족하다. 집계 데이터를 고정한 시뮬레이션은
-    # 각도 개수가 일정하므로 회전이 늘 깔끔해 보인다. 실제 버그는 **각도 개수가
-    # 날마다 바뀔 때**만 나타났다 (2026-11-28~12-01: 4종이 살아 있는데도
-    # 둘만 번갈아 나와 11-29·12-01 기사 제목이 거의 같아졌다).
-    # 그래서 '실제로 발행된 것' 을 본다.
-    #
-    # 이미 나간 기사는 되돌릴 수 없으므로 경고로 둔다. 실패로 하면 과거의
-    # 실수 하나가 이후 모든 배포를 영구히 막는다.
-    if len(set(published)) > 2:
-        for i in range(len(published) - 2):
-            if published[i] == published[i + 2]:
-                warn("자체 집계 각도",
-                     f"'{published[i]}' 각도가 자체 집계 기사 2편 간격으로 "
-                     f"반복됐습니다 (최근 {len(set(published))}종 사용) — "
-                     f"기사 제목이 겹칠 수 있습니다")
-                break
-    if len(set(seen)) < 2:
-        fail("자체 집계 각도", f"14일간 각도가 {len(set(seen))}종뿐입니다: {set(seen)}")
-
 
 SKIP_FRESHNESS = False
 
@@ -673,7 +658,10 @@ def check_live_news_freshness() -> None:
     # 기준을 3일에서 2일로 좁혔다. 하루 1편이 설계값이므로 이틀 공백은
     # 연속 두 번 반려됐다는 뜻이다. 2026-11-23·24 가 둘 다 "발행 조건을 만족한
     # 기사 없음" 으로 끝났는데 간격이 정확히 3일이어서 검사가 침묵했다.
-    if age > 2:
+    if age > 2 and NEWS_AUTOPUBLISH_PAUSED:
+        warn("라이브 기사", f"신규 기사가 {age}일째 없음 (최신 {latest}) — "
+                            f"2026-12-26 자동발행 중단 중이라 정상")
+    elif age > 2:
         fail("라이브 기사",
              f"신규 기사가 {age}일째 없습니다 (최신 {latest}). "
              f"워크플로가 success 로 끝나도 발행이 0편일 수 있습니다 — "

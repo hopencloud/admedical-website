@@ -12,6 +12,136 @@
             "source": "/news/2026-08-01-patient-experience-evaluation-hospital-expansion",
             "destination": "/news/2026-08-01-patient-experience-rating-hospital-marketing",
             "permanent": true
+        },
+        {
+            "source": "/news/2026-09-02-medical-advertising-approval-lifting-analysis",
+            "destination": "/news/2026-09-18-medical-advertising-lifting-approval",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-09-25-medical-ad-lifting-approval-trend",
+            "destination": "/news/2026-09-18-medical-advertising-lifting-approval",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-11-03-medical-ad-review-top-phrases-analysis",
+            "destination": "/news/2026-09-18-medical-advertising-lifting-approval",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-11-08-medical-advertising-review-top-phrases",
+            "destination": "/news/2026-09-18-medical-advertising-lifting-approval",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-11-25-medical-advertising-lifting-approval-increase",
+            "destination": "/news/2026-09-18-medical-advertising-lifting-approval",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-11-27-medical-ad-review-increase-impact",
+            "destination": "/news/2026-12-24-medical-ad-approval-decrease-impact",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-11-28-medical-ad-approval-keywords",
+            "destination": "/news/2026-12-25-medical-advertising-approval-analysis",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-11-29-medical-advertising-differences-by-department",
+            "destination": "/news/2026-12-26-medical-advertising-departmental-differences",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-11-30-medical-ad-review-common-expressions",
+            "destination": "/news/2026-12-25-medical-advertising-approval-analysis",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-01-medical-advertising-department-comparison",
+            "destination": "/news/2026-12-26-medical-advertising-departmental-differences",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-03-orthopedic-advertising-approval-phrases",
+            "destination": "/news/2026-12-22-orthopedic-ad-approval-phrases-analysis",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-04-medical-advertising-review-increase-impact",
+            "destination": "/news/2026-12-24-medical-ad-approval-decrease-impact",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-05-medical-advertising-approval-top-5-terms",
+            "destination": "/news/2026-12-25-medical-advertising-approval-analysis",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-07-medical-ad-approval-department-comparison",
+            "destination": "/news/2026-12-26-medical-advertising-departmental-differences",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-08-orthopedic-ad-approval-pattern",
+            "destination": "/news/2026-12-22-orthopedic-ad-approval-phrases-analysis",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-09-medical-advertising-review-decline",
+            "destination": "/news/2026-12-24-medical-ad-approval-decrease-impact",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-10-medical-ad-approval-keywords-analysis",
+            "destination": "/news/2026-12-25-medical-advertising-approval-analysis",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-12-medical-advertising-department-differences",
+            "destination": "/news/2026-12-26-medical-advertising-departmental-differences",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-13-orthopedic-ad-approval-keywords",
+            "destination": "/news/2026-12-22-orthopedic-ad-approval-phrases-analysis",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-14-medical-ad-review-decline-impact",
+            "destination": "/news/2026-12-24-medical-ad-approval-decrease-impact",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-15-medical-ad-review-passing-phrases-analysis",
+            "destination": "/news/2026-12-25-medical-advertising-approval-analysis",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-16-medical-ad-phrases-comparison",
+            "destination": "/news/2026-12-26-medical-advertising-departmental-differences",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-18-orthopedic-advertising-approval-phrases",
+            "destination": "/news/2026-12-22-orthopedic-ad-approval-phrases-analysis",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-19-medical-ad-review-increase-strategy-change",
+            "destination": "/news/2026-12-24-medical-ad-approval-decrease-impact",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-20-medical-ad-approval-lifting-analysis",
+            "destination": "/news/2026-12-25-medical-advertising-approval-analysis",
+            "statusCode": 301
+        },
+        {
+            "source": "/news/2026-12-21-medical-advertising-department-comparison",
+            "destination": "/news/2026-12-26-medical-advertising-departmental-differences",
+            "statusCode": 301
         }
     ],
     "headers": [
@@ -100,5 +230,135 @@
         }
     ],
     "trailingSlash": false,
-    "cleanUrls": true
+    "cleanUrls": true,
+    "rewrites": [
+        {
+            "source": "/news/2026-09-08-medical-advertising-review-health-checkup",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-09-22-medical-ad-review-custom-treatment",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-10-01-orthopedic-ad-approval-trends",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-10-04-orthopedic-ad-approval-trend",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-10-09-medical-ad-review-treatment-hours",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-10-26-medical-ad-specialist-usage-trend",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-10-27-orthopedic-ad-review-common-phrases",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-10-28-medical-advertising-review-increase-impact",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-10-30-medical-ad-phrases-orthopedics-internal-dermatology",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-10-31-medical-ad-review-dermatology-expression",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-01-orthopedic-ad-approval-phrases",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-02-medical-ad-approval-increase",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-05-medical-ad-skin-department-approval",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-06-orthopedic-ad-approval-phrases-analysis",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-07-medical-ad-review-increase-impact",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-10-medical-ad-approval-phrases",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-11-medical-advertising-department-differences",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-12-orthopedic-ad-approval-phrases",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-13-medical-ad-review-decrease-impact",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-14-medical-ad-approval-common-expressions",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-15-medical-advertising-departmental-comparison",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-16-orthopedic-ad-approval-phrases",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-17-medical-ad-review-decline-impact",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-18-medical-advertising-review-top-expressions",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-19-medical-advertising-department-comparison",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-20-botox-ad-approval-increase",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-21-orthopedic-ad-approval-phrases-analysis",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-22-medical-ad-review-decline-analysis",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-11-26-orthopedic-advertising-approval-patterns",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-12-06-medical-advertising-rehabilitation-approval",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-12-11-medical-advertising-acne-approval-trend",
+            "destination": "/api/gone"
+        },
+        {
+            "source": "/news/2026-12-17-medical-advertising-botox-approval-analysis",
+            "destination": "/api/gone"
+        }
+    ]
 }

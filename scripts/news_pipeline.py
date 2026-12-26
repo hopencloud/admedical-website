@@ -23,7 +23,7 @@ import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 import traceback
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -167,6 +167,15 @@ def now_iso() -> str:
 DEDUP_WINDOW = int(os.getenv("NEWS_DEDUP_WINDOW", "10"))
 SIMILARITY_LIMIT = float(os.getenv("NEWS_SIMILARITY_LIMIT", "0.28"))
 
+# 자체 집계(data story) 기사 정책 — 2026-12-26 P0 개편.
+#
+# 2026-09-22~12-26 사이에는 자체 집계 기사를 무조건 먼저 썼다. 그 결과 최근 60편 중
+# 58편이 같은 주간 TOP20 숫자를 5개 앵글로 5일마다 돌려쓰는 템플릿 기사가 됐고,
+# 애드센스 '가치가 별로 없는 콘텐츠' 반려의 주된 원인이었다.
+# 이제 자체 집계 기사는 **월 1회(28일 간격)**, 그리고 외부 뉴스에 쓸 주제가 없는 날에만
+# 쓴다. NEWS_ALLOW_DATA_STORY=false 면 아예 쓰지 않는다.
+DATA_STORY_MIN_INTERVAL_DAYS = getattr(news_data_story, "MIN_INTERVAL_DAYS", 28)
+
 
 def _bigrams(text: str) -> set[str]:
     t = re.sub(r"[^0-9a-zA-Z가-힣]", "", text)
@@ -200,6 +209,40 @@ def duplicate_of(title: str, posts: list[dict]) -> str | None:
 def sort_key(post: dict) -> str:
     """최신 글이 먼저. 발행 시각이 없는 옛 글은 날짜 자정으로 본다."""
     return post.get("published_at") or f'{post["date"]}T00:00:00+09:00'
+
+
+def is_data_story_post(post: dict) -> bool:
+    """색인 항목이 자체 집계 기사인가. angle_key 가 있거나 출처가 전부 자체 데이터."""
+    if post.get("angle_key"):
+        return True
+    srcs = post.get("sources") or []
+    return bool(srcs) and all(
+        (s.get("source") or "").startswith("admedical 자체")
+        or str(s.get("link") or "").rstrip("/") == "https://www.admedical.co.kr/top20"
+        for s in srcs)
+
+
+def last_data_story_date(posts: list[dict]) -> str | None:
+    """가장 최근 자체 집계 기사의 발행일(YYYY-MM-DD). 없으면 None."""
+    for p in sorted(posts, key=sort_key, reverse=True):
+        if is_data_story_post(p) and p.get("date"):
+            return p["date"]
+    return None
+
+
+def data_story_due(posts: list[dict], today: date | None = None) -> bool:
+    """오늘 자체 집계 기사를 써도 되는가 — 월 1회(28일) 간격 + 환경변수 스위치."""
+    if os.getenv("NEWS_ALLOW_DATA_STORY", "true").strip().lower() in ("0", "false", "no", "off"):
+        return False
+    last = last_data_story_date(posts)
+    if not last:
+        return True
+    try:
+        last_d = date.fromisoformat(last)
+    except ValueError:
+        return True
+    today = today or datetime.now(KST).date()
+    return (today - last_d).days >= DATA_STORY_MIN_INTERVAL_DAYS
 
 
 def top_expressions() -> list[str]:
@@ -247,28 +290,19 @@ def publish_one(client, posts: list[dict], candidates: list, stats: dict,
     if len(pool) < len(candidates):
         log(f"이미 다룬 기사 {len(candidates) - len(pool)}건을 후보에서 제외")
 
-    # 자체 집계 기사를 먼저 쓴다 (2026-09-22 에 순서를 뒤집었다).
+    # 2026-12-26 P0 개편 — 외부 뉴스가 기본, 자체 집계는 월 1회 대타.
     #
-    # 예전에는 외부 뉴스를 기본으로 쓰고, 마땅한 뉴스가 없는 날에만 자체 데이터로
-    # 썼다. 그 결과 최근 12편 중 9편이 남의 기사 요약이었다. 요약은 원본 가치가
-    # 없어서 구글이 '가치가 별로 없는 콘텐츠'로 본다 (애드센스 8/10, 9/20 반려).
-    #
-    # 심의 통과 시안 16,000건 집계는 다른 곳에 없다. 이걸로 쓴 글만 이 사이트가
-    # 원본이다. 외부 뉴스는 데이터에 새로 쓸 것이 없는 날의 대타로 내린다.
-    topic = news_data_story.build_topic(recent_angles[:DEDUP_WINDOW])
-    # 주제문 유사도로 막지 않는다. 주제문에는 집계 숫자와 진료과명이 그대로 들어가서
-    # 발행된 제목과 구조적으로 닮는다. 2026-11-24 에 '진료과 비교' 각도가 11-19 기사
-    # 제목과 0.28 을 넘겨 버려졌고, 대타로 고른 외부 뉴스가 반려돼 그날 0편이 됐다.
-    # (같은 메커니즘으로 2026-10-09~26 에 17일 내리 0편이 나간 적이 있다.)
-    if topic and last_angle and topic.get("angle_key") == last_angle:
-        log(f"직전 자체 집계 기사와 같은 각도({last_angle})입니다. 외부 뉴스로 넘어갑니다.")
-        topic = None
-    if topic:
-        log("자체 집계 데이터로 씁니다.")
-
+    # 2026-09-22~12-26 동안은 자체 집계 기사를 무조건 먼저 썼다. 같은 주간 TOP20 숫자를
+    # 5개 앵글로 5일마다 돌려쓰는 바람에 최근 60편 중 58편이 서로 닮은 템플릿 기사가
+    # 됐고(애드센스 '가치가 별로 없는 콘텐츠' 반려), 정작 외부 뉴스는 대타로 내려갔다.
+    # 이제는:
+    #   · 외부 뉴스에서 주제를 먼저 고른다. 없으면 그날은 발행하지 않는다.
+    #   · 자체 집계 기사는 외부 뉴스 주제가 하나도 없을 때만, 직전 자체 집계 기사로부터
+    #     28일(월 1회)이 지났을 때만 쓴다 (data_story_due, news_data_story.MIN_INTERVAL_DAYS).
+    #   · 각도는 '주간 변화표 + 해석' 1종 고정 — 같은 주간 데이터를 여러 각도로 재발행하지 않는다.
+    #   · NEWS_ALLOW_DATA_STORY=false 면 자체 집계 기사는 아예 쓰지 않는다.
+    topic = None
     for attempt in range(3):
-        if topic:
-            break
         picked = news_writer.select_topic(pool, published_titles)
         if not picked:
             break
@@ -306,10 +340,18 @@ def publish_one(client, posts: list[dict], candidates: list, stats: dict,
         drop = {s.link for s in picked["sources"]}
         pool = [c for c in pool if c.link not in drop]
 
+    if not topic and data_story_due(posts):
+        # 외부 뉴스가 하나도 없을 때의 대타 — 월 1회 한도 안에서만.
+        topic = news_data_story.build_topic(recent_angles[:DEDUP_WINDOW])
+        if topic:
+            log(f"외부 뉴스에 쓸 주제가 없어 자체 집계 데이터로 씁니다 "
+                f"(직전 자체 집계 {last_data_story_date(posts) or '없음'}, "
+                f"{DATA_STORY_MIN_INTERVAL_DAYS}일 간격 충족).")
+
     if not topic:
-        # 자체 데이터에도, 외부 뉴스에도 쓸 것이 없는 날이다.
-        # 억지로 임상·예산 기사를 쓰면 사이트 정체성이 무너지므로 그냥 쉰다.
-        log("자체 데이터와 외부 뉴스 모두 오늘 쓸 주제가 없습니다. 발행하지 않습니다.")
+        # 외부 뉴스에도 쓸 것이 없고 자체 집계 기사도 쓸 시점이 아닌 날이다.
+        # 억지로 임상·예산 기사를 쓰거나 같은 데이터를 또 우려먹으면 사이트 정체성이 무너진다.
+        log("외부 뉴스에 오늘 쓸 주제가 없고 자체 집계 기사도 쓸 시점이 아닙니다. 발행하지 않습니다.")
         return None
 
     log(f"주제: {topic['topic']}")

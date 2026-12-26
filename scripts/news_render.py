@@ -156,7 +156,9 @@ FOOTER = f"""<footer class="bg-white border-t border-slate-200 mt-20">
             <a href="/contact" class="hover:text-brand-600">문의</a>
             <a href="/terms" class="hover:text-brand-600">이용약관</a>
             <a href="/privacy" class="hover:text-brand-600">개인정보처리방침</a>
+            <a href="/editorial" class="hover:text-brand-600">편집·검증 기준</a>
         </div>
+        <p class="text-xs text-slate-400">운영·문의: <a href="mailto:contact@admedical.co.kr" class="hover:text-brand-600">contact@admedical.co.kr</a></p>
     </div>
 </footer>
 
@@ -181,13 +183,37 @@ AI_DISCLOSURE = """
     <aside class="mt-10 bg-slate-100 border border-slate-200 rounded-2xl px-5 py-4">
         <p class="text-xs text-slate-600 leading-relaxed">
             <strong class="text-slate-700">콘텐츠 생성 방식 안내</strong><br>
-            본 글은 공개된 언론 보도와 정부 보도자료, 그리고 admedical이 자체 수집한 의료광고 심의 통과 시안
-            데이터를 바탕으로 AI 도구의 도움을 받아 작성되었습니다. 사실관계는 하단 출처에서 직접 확인하시기
-            바라며, 법적 판단이 필요한 사안은 대한의사협회 의료광고심의위원회 또는 관계 당국에 문의하시기 바랍니다.
+            본 글은 공개된 언론 보도와 정부 보도자료를 바탕으로 AI 도구의 도움을 받아 작성되었습니다. 사실관계는 하단 출처에서
+            직접 확인하시기 바라며, 편집·검증 기준은 <a href="/editorial" class="text-brand-600 hover:underline">편집·검증 기준</a>에서 확인할 수 있습니다.
+            법적 판단이 필요한 사안은 대한의사협회 의료광고심의위원회 또는 관계 당국에 문의하시기 바랍니다.
             본 콘텐츠는 정보 제공 목적이며 법적 자문이 아닙니다.
         </p>
     </aside>
 """
+
+# 자체 집계(data story) 기사용 고지 — 2026-12-26 P0: 출처가 자체 데이터(/top20)뿐인 글에
+# "언론 보도·각 언론사 저작권" 문구가 나가던 것을 분기했다.
+DATA_DISCLOSURE = """
+    <aside class="mt-10 bg-slate-100 border border-slate-200 rounded-2xl px-5 py-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+            <strong class="text-slate-700">콘텐츠 생성 방식 안내</strong><br>
+            본 글은 admedical이 자체 수집한 대한의사협회 의료광고심의위원회 공개 심의 통과 시안 집계 데이터를
+            바탕으로 AI 도구의 도움을 받아 작성되었습니다. 수치는 admedical 집계 결과에서만 인용했으며,
+            원문은 분석용 발췌(OCR)이므로 심의 통과를 보장하지 않습니다.
+            편집·검증 기준은 <a href="/editorial" class="text-brand-600 hover:underline">편집·검증 기준</a>에서 확인할 수 있으며,
+            법적 판단이 필요한 사안은 대한의사협회 의료광고심의위원회 또는 관계 당국에 문의하시기 바랍니다.
+            본 콘텐츠는 정보 제공 목적이며 법적 자문이 아닙니다.
+        </p>
+    </aside>
+"""
+
+
+def is_self_data_source(sources: list[dict]) -> bool:
+    """출처가 전부 admedical 자체 집계(/top20)인가 — 자체 집계 기사 판별."""
+    return bool(sources) and all(
+        (s.get("source") or "").startswith("admedical 자체")
+        or str(s.get("link") or "").rstrip("/") == f"{BASE_URL}/top20"
+        for s in sources)
 
 
 # ---------- 기사 상세 ----------
@@ -419,6 +445,8 @@ def render_post(article: dict, meta: dict, infographic_svg: str = "",
         )
 
     sources = meta.get("sources") or []
+    self_data = is_self_data_source(sources)
+    disclosure = DATA_DISCLOSURE if self_data else AI_DISCLOSURE
     if sources:
         rows = "".join(
             f'<li><a href="{esc(s["link"])}" target="_blank" rel="noopener nofollow" '
@@ -427,12 +455,23 @@ def render_post(article: dict, meta: dict, infographic_svg: str = "",
             + (f', {esc(s["date"])}' if s.get("date") else "") + '</span></li>'
             for s in sources
         )
+        if self_data:
+            source_note = (
+                '<p class="text-xs text-slate-500 mt-4">출처: admedical 자체 수집·집계 데이터'
+                '(대한의사협회 의료광고심의위원회 공개 심의 통과 시안). 원문은 심의번호로 '
+                '의료광고심의위원회에서 직접 조회할 수 있습니다. 이 글은 집계 결과의 해석이며 '
+                '심의 통과를 보장하지 않습니다.</p>'
+            )
+        else:
+            source_note = (
+                '<p class="text-xs text-slate-500 mt-4">원문 기사의 저작권은 각 언론사에 있습니다. '
+                '본 글은 사실관계를 요약·해설한 것이며 원문을 대체하지 않습니다.</p>'
+            )
         body.append(
             '<section class="mb-10">'
             '<h2 class="text-lg font-bold mb-3 text-slate-900">출처</h2>'
             f'<ol class="list-decimal pl-5 space-y-2 text-sm leading-relaxed">{rows}</ol>'
-            '<p class="text-xs text-slate-500 mt-4">원문 기사의 저작권은 각 언론사에 있습니다. '
-            '본 글은 사실관계를 요약·해설한 것이며 원문을 대체하지 않습니다.</p>'
+            f'{source_note}'
             '</section>'
         )
 
@@ -477,7 +516,7 @@ def render_post(article: dict, meta: dict, infographic_svg: str = "",
 {tag_html}
     </article>
 
-{AI_DISCLOSURE}
+{disclosure}
 
     <aside class="mt-10 bg-white rounded-2xl border border-slate-200 p-6 shadow-soft">
         <h2 class="text-sm font-bold text-slate-700 mb-4">📎 함께 보면 좋은 자료</h2>
@@ -486,6 +525,7 @@ def render_post(article: dict, meta: dict, infographic_svg: str = "",
             <li><a href="/top20" class="text-brand-600 hover:underline font-medium">→ 심의통과 TOP 20 키워드</a></li>
             <li><a href="/guide/forbidden-expressions" class="text-brand-600 hover:underline font-medium">→ 의료광고 금지 표현과 대안</a></li>
             <li><a href="/guide/faq" class="text-brand-600 hover:underline font-medium">→ 의료광고 FAQ 30선</a></li>
+            <li><a href="/editorial" class="text-brand-600 hover:underline font-medium">→ 편집·검증 기준</a></li>
             <li><a href="/news" class="text-brand-600 hover:underline font-medium">→ 지난 인사이트 전체 보기</a></li>
         </ul>
     </aside>

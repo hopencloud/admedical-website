@@ -11,7 +11,7 @@
 
     <url>
         <loc>https://www.admedical.co.kr/about</loc>
-        <lastmod>2026-08-19</lastmod>
+        <lastmod>2026-12-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -88,9 +88,16 @@
 
     <url>
         <loc>https://www.admedical.co.kr/privacy</loc>
-        <lastmod>2026-08-04</lastmod>
+        <lastmod>2026-12-26</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
+    </url>
+
+    <url>
+        <loc>https://www.admedical.co.kr/editorial</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
     </url>
 
     <!-- news:begin (자동 생성 — 직접 수정하지 마세요) -->
@@ -112,7 +119,7 @@
     </url>
     <url>
         <loc>https://www.admedical.co.kr/news/2026-12-25-medical-advertising-approval-analysis</loc>
-        <lastmod>2026-12-25</lastmod>
+        <lastmod>2026-12-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
         <image:image>
@@ -122,7 +129,7 @@
     </url>
     <url>
         <loc>https://www.admedical.co.kr/news/2026-12-24-medical-ad-approval-decrease-impact</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
         <image:image>
@@ -132,7 +139,7 @@
     </url>
     <url>
         <loc>https://www.admedical.co.kr/news/2026-12-23-orthopedic-ads-approval-rise</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
         <image:image>
@@ -142,242 +149,12 @@
     </url>
     <url>
         <loc>https://www.admedical.co.kr/news/2026-12-22-orthopedic-ad-approval-phrases-analysis</loc>
-        <lastmod>2026-12-22</lastmod>
+        <lastmod>2026-12-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
         <image:image>
             <image:loc>https://www.admedical.co.kr/assets/news/2026-12-22-orthopedic-ad-approval-phrases-analysis-thumb.jpg</image:loc>
             <image:title>정형외과 광고 심의 통과 문구 분석</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-21-medical-advertising-department-comparison</loc>
-        <lastmod>2026-12-21</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-21-medical-advertising-department-comparison-thumb.jpg</image:loc>
-            <image:title>의료광고 심의: 진료과별 광고 문구 비교</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-20-medical-ad-approval-lifting-analysis</loc>
-        <lastmod>2026-12-20</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-20-medical-ad-approval-lifting-analysis-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 표현, 효과 단정 피해간 이유</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-19-medical-ad-review-increase-strategy-change</loc>
-        <lastmod>2026-12-19</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-19-medical-ad-review-increase-strategy-change-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 건수 증가, 마케팅 전략 변화</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-18-orthopedic-advertising-approval-phrases</loc>
-        <lastmod>2026-12-18</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-18-orthopedic-advertising-approval-phrases-thumb.jpg</image:loc>
-            <image:title>정형외과 광고 심의 통과 문구의 비밀</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-17-medical-advertising-botox-approval-analysis</loc>
-        <lastmod>2026-12-17</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-17-medical-advertising-botox-approval-analysis-thumb.jpg</image:loc>
-            <image:title>의료광고 심의: &#x27;보톡스&#x27; 표현 통과 증가 분석</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-16-medical-ad-phrases-comparison</loc>
-        <lastmod>2026-12-16</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-16-medical-ad-phrases-comparison-thumb.jpg</image:loc>
-            <image:title>진료과별 의료광고 심의 통과 문구 비교</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-15-medical-ad-review-passing-phrases-analysis</loc>
-        <lastmod>2026-12-15</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-15-medical-ad-review-passing-phrases-analysis-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 표현 — &#x27;리프팅&#x27; 등 5가지</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-14-medical-ad-review-decline-impact</loc>
-        <lastmod>2026-12-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-14-medical-ad-review-decline-impact-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 건수 감소, 이유는?</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-13-orthopedic-ad-approval-keywords</loc>
-        <lastmod>2026-12-13</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-13-orthopedic-ad-approval-keywords-thumb.jpg</image:loc>
-            <image:title>정형외과 광고 심의 통과 문구의 공통점과 주의사항</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-12-medical-advertising-department-differences</loc>
-        <lastmod>2026-12-12</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-12-medical-advertising-department-differences-thumb.jpg</image:loc>
-            <image:title>의료광고 심의: 진료과별 표현 차이 분석</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-11-medical-advertising-acne-approval-trend</loc>
-        <lastmod>2026-12-11</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-11-medical-advertising-acne-approval-trend-thumb.jpg</image:loc>
-            <image:title>의료광고 심의에서 &#x27;여드름&#x27; 표현 증가 분석</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-10-medical-ad-approval-keywords-analysis</loc>
-        <lastmod>2026-12-10</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-10-medical-ad-approval-keywords-analysis-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 표현 &#x27;맞춤형&#x27; 외 4개 분석</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-09-medical-advertising-review-decline</loc>
-        <lastmod>2026-12-09</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-09-medical-advertising-review-decline-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 400건, 전주 대비 감소</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-08-orthopedic-ad-approval-pattern</loc>
-        <lastmod>2026-12-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-08-orthopedic-ad-approval-pattern-thumb.jpg</image:loc>
-            <image:title>정형외과 광고 심의 통과 시안의 공통점 분석</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-07-medical-ad-approval-department-comparison</loc>
-        <lastmod>2026-12-07</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-07-medical-ad-approval-department-comparison-thumb.jpg</image:loc>
-            <image:title>의료광고 심의: 진료과별 광고 문구 차이</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-06-medical-advertising-rehabilitation-approval</loc>
-        <lastmod>2026-12-06</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-06-medical-advertising-rehabilitation-approval-thumb.jpg</image:loc>
-            <image:title>의료광고 심의에서 &#x27;재활치료&#x27; 표현 증가</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-05-medical-advertising-approval-top-5-terms</loc>
-        <lastmod>2026-12-05</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-05-medical-advertising-approval-top-5-terms-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 표현 분석: 리프팅 등 상위 5개</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-04-medical-advertising-review-increase-impact</loc>
-        <lastmod>2026-12-04</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-04-medical-advertising-review-increase-impact-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 건수 증가와 그 의미</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-03-orthopedic-advertising-approval-phrases</loc>
-        <lastmod>2026-12-03</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-03-orthopedic-advertising-approval-phrases-thumb.jpg</image:loc>
-            <image:title>정형외과 광고 심의 통과 문구의 공통점</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-12-01-medical-advertising-department-comparison</loc>
-        <lastmod>2026-12-01</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-12-01-medical-advertising-department-comparison-thumb.jpg</image:loc>
-            <image:title>진료과별 의료광고 문구 차이 분석</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-30-medical-ad-review-common-expressions</loc>
-        <lastmod>2026-11-30</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-30-medical-ad-review-common-expressions-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 표현 분석: 효과 단정 피해간 사례</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-29-medical-advertising-differences-by-department</loc>
-        <lastmod>2026-11-29</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-29-medical-advertising-differences-by-department-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 문구, 진료과별 차이점</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-28-medical-ad-approval-keywords</loc>
-        <lastmod>2026-11-28</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-28-medical-ad-approval-keywords-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 표현 분석: 리프팅 등 5가지</image:title>
         </image:image>
     </url>
     <url>
@@ -391,166 +168,6 @@
         </image:image>
     </url>
     <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-27-medical-ad-review-increase-impact</loc>
-        <lastmod>2026-11-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-27-medical-ad-review-increase-impact-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 건수 증가, 광고 일정에 미치는 영향</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-26-orthopedic-advertising-approval-patterns</loc>
-        <lastmod>2026-11-26</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-26-orthopedic-advertising-approval-patterns-thumb.jpg</image:loc>
-            <image:title>정형외과 광고 심의 통과 표현의 특징</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-25-medical-advertising-lifting-approval-increase</loc>
-        <lastmod>2026-11-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-25-medical-advertising-lifting-approval-increase-thumb.jpg</image:loc>
-            <image:title>의료광고 심의: &#x27;리프팅&#x27; 표현 통과 증가</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-22-medical-ad-review-decline-analysis</loc>
-        <lastmod>2026-11-22</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-22-medical-ad-review-decline-analysis-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 감소, 이유는?</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-21-orthopedic-ad-approval-phrases-analysis</loc>
-        <lastmod>2026-11-21</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-21-orthopedic-ad-approval-phrases-analysis-thumb.jpg</image:loc>
-            <image:title>정형외과 광고 심의 통과 문구의 공통점 분석</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-20-botox-ad-approval-increase</loc>
-        <lastmod>2026-11-20</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-20-botox-ad-approval-increase-thumb.jpg</image:loc>
-            <image:title>보톡스시술 광고 심의 통과 증가, 마케터 주의점</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-19-medical-advertising-department-comparison</loc>
-        <lastmod>2026-11-19</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-19-medical-advertising-department-comparison-thumb.jpg</image:loc>
-            <image:title>진료과별 의료광고 문구 비교: 정형외과, 내과, 피부과</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-18-medical-advertising-review-top-expressions</loc>
-        <lastmod>2026-11-18</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-18-medical-advertising-review-top-expressions-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 표현 분석: &#x27;스마일수술&#x27; 등</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-17-medical-ad-review-decline-impact</loc>
-        <lastmod>2026-11-17</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-17-medical-ad-review-decline-impact-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 331건, 전주 대비 79건 감소</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-16-orthopedic-ad-approval-phrases</loc>
-        <lastmod>2026-11-16</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-16-orthopedic-ad-approval-phrases-thumb.jpg</image:loc>
-            <image:title>정형외과 광고 심의 통과 문구의 특징과 주의점</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-15-medical-advertising-departmental-comparison</loc>
-        <lastmod>2026-11-15</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-15-medical-advertising-departmental-comparison-thumb.jpg</image:loc>
-            <image:title>의료광고 심의, 진료과별 주요 문구 비교</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-14-medical-ad-approval-common-expressions</loc>
-        <lastmod>2026-11-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-14-medical-ad-approval-common-expressions-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 표현의 특징과 전략</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-13-medical-ad-review-decrease-impact</loc>
-        <lastmod>2026-11-13</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-13-medical-ad-review-decrease-impact-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 건수 감소, 왜 줄었나</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-12-orthopedic-ad-approval-phrases</loc>
-        <lastmod>2026-11-12</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-12-orthopedic-ad-approval-phrases-thumb.jpg</image:loc>
-            <image:title>정형외과 광고 심의 통과 문구의 공통점과 주의점</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-11-medical-advertising-department-differences</loc>
-        <lastmod>2026-11-11</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-11-medical-advertising-department-differences-thumb.jpg</image:loc>
-            <image:title>진료과별 의료광고 문구 차이점 분석</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-10-medical-ad-approval-phrases</loc>
-        <lastmod>2026-11-10</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-10-medical-ad-approval-phrases-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 표현, 효과 단정 피하는 법</image:title>
-        </image:image>
-    </url>
-    <url>
         <loc>https://www.admedical.co.kr/news/2026-11-09-non-covered-medical-fees-marketing-impact</loc>
         <lastmod>2026-11-09</lastmod>
         <changefreq>monthly</changefreq>
@@ -561,183 +178,13 @@
         </image:image>
     </url>
     <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-08-medical-advertising-review-top-phrases</loc>
-        <lastmod>2026-11-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-08-medical-advertising-review-top-phrases-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 표현, &#x27;리프팅&#x27; 외 4개 분석</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-07-medical-ad-review-increase-impact</loc>
-        <lastmod>2026-11-07</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-07-medical-ad-review-increase-impact-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 462건, 전주 대비 72건 증가</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-06-orthopedic-ad-approval-phrases-analysis</loc>
-        <lastmod>2026-11-06</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-06-orthopedic-ad-approval-phrases-analysis-thumb.jpg</image:loc>
-            <image:title>정형외과 광고 심의 통과 표현의 공통점</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-05-medical-ad-skin-department-approval</loc>
-        <lastmod>2026-11-05</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-05-medical-ad-skin-department-approval-thumb.jpg</image:loc>
-            <image:title>의료광고 심의에서 &#x27;피부과&#x27; 표현 통과 증가</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-03-medical-ad-review-top-phrases-analysis</loc>
-        <lastmod>2026-11-03</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-03-medical-ad-review-top-phrases-analysis-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 표현 분석: 리프팅 등 5개</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-02-medical-ad-approval-increase</loc>
-        <lastmod>2026-11-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-02-medical-ad-approval-increase-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 증가, 병원 마케팅에 미칠 수 있는 영향</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-11-01-orthopedic-ad-approval-phrases</loc>
-        <lastmod>2026-11-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-11-01-orthopedic-ad-approval-phrases-thumb.jpg</image:loc>
-            <image:title>정형외과 광고 심의 통과 문구의 특징</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-10-31-medical-ad-review-dermatology-expression</loc>
-        <lastmod>2026-11-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-10-31-medical-ad-review-dermatology-expression-thumb.jpg</image:loc>
-            <image:title>의료광고 심의에서 &#x27;피부과&#x27; 표현 증가 이유</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-10-30-medical-ad-phrases-orthopedics-internal-dermatology</loc>
-        <lastmod>2026-11-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-10-30-medical-ad-phrases-orthopedics-internal-dermatology-thumb.jpg</image:loc>
-            <image:title>진료과별 의료광고 문구 차이: 정형외과·내과·피부과</image:title>
-        </image:image>
-    </url>
-    <url>
         <loc>https://www.admedical.co.kr/news/2026-10-29-medical-ad-review-common-terms-analysis</loc>
-        <lastmod>2026-11-02</lastmod>
+        <lastmod>2026-12-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
         <image:image>
             <image:loc>https://www.admedical.co.kr/assets/news/2026-10-29-medical-ad-review-common-terms-analysis-thumb.jpg</image:loc>
             <image:title>의료광고 심의: &#x27;리프팅&#x27; 등 자주 쓰인 표현 분석</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-10-28-medical-advertising-review-increase-impact</loc>
-        <lastmod>2026-11-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-10-28-medical-advertising-review-increase-impact-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 건수 증가, 의미는?</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-10-27-orthopedic-ad-review-common-phrases</loc>
-        <lastmod>2026-11-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-10-27-orthopedic-ad-review-common-phrases-thumb.jpg</image:loc>
-            <image:title>정형외과 광고 심의 통과 표현 분석</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-10-26-medical-ad-specialist-usage-trend</loc>
-        <lastmod>2026-11-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-10-26-medical-ad-specialist-usage-trend-thumb.jpg</image:loc>
-            <image:title>의료광고 심의에서 &#x27;전문의&#x27; 표현 증가</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-10-09-medical-ad-review-treatment-hours</loc>
-        <lastmod>2026-11-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-10-09-medical-ad-review-treatment-hours-thumb.jpg</image:loc>
-            <image:title>&#x27;진료시간&#x27; 표현 증가, 의료광고 심의 변화 분석</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-10-04-orthopedic-ad-approval-trend</loc>
-        <lastmod>2026-11-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-10-04-orthopedic-ad-approval-trend-thumb.jpg</image:loc>
-            <image:title>정형외과 광고에서 &#x27;통과&#x27; 표현 증가 분석</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-10-01-orthopedic-ad-approval-trends</loc>
-        <lastmod>2026-11-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-10-01-orthopedic-ad-approval-trends-thumb.jpg</image:loc>
-            <image:title>정형외과 광고 심의 통과 증가, 마케터 주의점은?</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-09-25-medical-ad-lifting-approval-trend</loc>
-        <lastmod>2026-11-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-09-25-medical-ad-lifting-approval-trend-thumb.jpg</image:loc>
-            <image:title>&#x27;리프팅&#x27; 표현 증가, 피부과와 성형외과의 광고 현황</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-09-22-medical-ad-review-custom-treatment</loc>
-        <lastmod>2026-11-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-09-22-medical-ad-review-custom-treatment-thumb.jpg</image:loc>
-            <image:title>&#x27;맞춤 시술&#x27; 표현, 의료광고 심의에서 증가하는 이유</image:title>
         </image:image>
     </url>
     <url>
@@ -772,7 +219,7 @@
     </url>
     <url>
         <loc>https://www.admedical.co.kr/news/2026-09-18-medical-advertising-lifting-approval</loc>
-        <lastmod>2026-11-02</lastmod>
+        <lastmod>2026-12-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
         <image:image>
@@ -831,16 +278,6 @@
         </image:image>
     </url>
     <url>
-        <loc>https://www.admedical.co.kr/news/2026-09-08-medical-advertising-review-health-checkup</loc>
-        <lastmod>2026-11-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-09-08-medical-advertising-review-health-checkup-thumb.jpg</image:loc>
-            <image:title>지난주 의료광고 심의 통과 421건 중 &#x27;건강검진&#x27; 최다</image:title>
-        </image:image>
-    </url>
-    <url>
         <loc>https://www.admedical.co.kr/news/2026-09-07-telemedicine-pharmacy-wholesale-ban-law</loc>
         <lastmod>2026-11-02</lastmod>
         <changefreq>monthly</changefreq>
@@ -872,22 +309,12 @@
     </url>
     <url>
         <loc>https://www.admedical.co.kr/news/2026-09-03-medical-advertising-anti-aging-trend</loc>
-        <lastmod>2026-11-02</lastmod>
+        <lastmod>2026-12-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
         <image:image>
             <image:loc>https://www.admedical.co.kr/assets/news/2026-09-03-medical-advertising-anti-aging-trend-thumb.jpg</image:loc>
             <image:title>의료광고 심의에서 &#x27;안티에이징&#x27; 표현 증가 추세</image:title>
-        </image:image>
-    </url>
-    <url>
-        <loc>https://www.admedical.co.kr/news/2026-09-02-medical-advertising-approval-lifting-analysis</loc>
-        <lastmod>2026-11-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-        <image:image>
-            <image:loc>https://www.admedical.co.kr/assets/news/2026-09-02-medical-advertising-approval-lifting-analysis-thumb.jpg</image:loc>
-            <image:title>의료광고 심의 통과 표현 &#x27;리프팅&#x27; 분석</image:title>
         </image:image>
     </url>
     <url>
