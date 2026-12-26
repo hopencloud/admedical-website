@@ -1,12 +1,17 @@
-name: Daily Pipeline (fallback / manual)
+name: Daily Pipeline (매일 04:47 KST — GitHub Actions 단독)
 
-# 매일 자동 실행은 로컬 노트북(launchd)이 담당 — admedical.org 가 미국 IP 를 자주 차단해서.
-# 이 워크플로우는:
-#  - /admin 대시보드의 "지금 실행" 버튼으로 수동 트리거될 때
-#  - 노트북이 며칠 꺼져있을 때 백업용
-# 만 사용. 자동 cron 은 비활성.
+# 2026-12-26: admedical.org 개편으로 조회 API 가 api.kma.org/graphql 로 바뀌면서
+# GitHub Actions 러너(Azure 미국)에서도 수집이 정상 동작한다 (2026-12-26 15:07 KST
+# 실행에서 105건 수집·OCR·통계·커밋, 에러 0). 맥북 launchd 없이 이 워크플로우만으로
+# 매일 통계 → TOP20 → 정적 렌더 → 진료과 집계/페이지까지 갱신한다.
+#
+# 주의: news-daily.yml 은 2026-12-26 AdSense P0 조치로 disabled_manually 상태다.
+#       이 워크플로우와 무관하며, 다시 켜지 않는다.
 on:
-  workflow_dispatch: {}
+  schedule:
+    - cron: "47 19 * * *"   # 04:47 KST (본 실행)
+    - cron: "47 20 * * *"   # 05:47 KST (백업 — GitHub 예약이 밀릴 때 대비)
+  workflow_dispatch: {}     # /admin "지금 실행" (api/gha-trigger.js) + 수동 실행
 
 concurrency:
   group: daily-pipeline
@@ -15,7 +20,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     permissions:
       contents: write
     steps:
@@ -36,26 +41,48 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run cloud pipeline
+        # 수집 차단/연속 에러면 cloud_pipeline.py 가 종료 코드 1 로 끝나고
+        # 통계·HTML 을 덮어쓰지 않는다 (직전 정상본 유지). 이 경우 아래 커밋 단계는 돈다 해도
+        # 변경분이 없고, 워크플로우는 실패로 표시된다.
+        # 후속 단계(정적 렌더·진료과 집계·진료과 페이지) 하나가 실패해도 나머지 유효한 결과물은
+        # 커밋되며 실패 단계는 실행 요약(GITHUB_STEP_SUMMARY)에 남는다.
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           TZ: Asia/Seoul
+          ADMEDICAL_MAX_ATTEMPTS: "400"
+          ADMEDICAL_MISS_LIMIT: "40"
+          NEWS_MODEL: ${{ vars.NEWS_MODEL || 'gpt-4o' }}
         run: |
           python scripts/cloud_pipeline.py
 
-      - name: Commit updated data JSONs
+      - name: Commit & push
         env:
           TZ: Asia/Seoul
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add website/assets/data/*.json
+          git add website/assets/data/*.json website/top20.html website/index.html website/expressions
           if git diff --cached --quiet; then
             echo "변경 없음 — 커밋 생략"
-          else
-            DATE=$(date '+%Y-%m-%d %a')
-            git commit -m "일일 통계 자동 갱신 (${DATE})"
-            git push
+            exit 0
           fi
+          DATE=$(date '+%Y-%m-%d %a')
+          git commit -m "일일 통계 자동 갱신 (${DATE})"
+
+          # 다른 커밋이 먼저 올라가면 non-fast-forward 로 밀린다. 러너는 일회용이라
+          # 여기서 실패하면 오늘 계산 결과가 사라지므로 pull --rebase 후 재시도한다.
+          for attempt in 1 2 3 4 5 6; do
+            git pull --rebase origin main || git rebase --abort || true
+            if git push origin HEAD:main; then
+              echo "[git] push 성공 (${attempt}번째)"
+              exit 0
+            fi
+            WAIT=$(( attempt * 20 ))
+            echo "[git] push 실패 — ${WAIT}초 후 재시도 (${attempt}/6)"
+            sleep "$WAIT"
+          done
+          echo "::error::push 를 6번 재시도했지만 실패했습니다."
+          exit 1
