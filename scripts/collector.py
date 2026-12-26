@@ -587,7 +587,8 @@ def collect_new(session: requests.Session, log: logging.Logger, seed: int, *,
 
     stats = {
         "reason": reason, "saved": saved, "skipped": skipped, "misses": misses,
-        "errors": errors, "attempts": attempts, "seed": seed, "last": cursor - 1,
+        "errors": errors, "error_streak": error_streak, "attempts": attempts,
+        "seed": seed, "last": cursor - 1,
     }
     log.info("종료(%s): 신규 저장 %d건, 스킵 %d, 미스 %d, 에러 %d, 시도 %d회, 범위 %d~%d",
              reason, saved, skipped, misses, errors, attempts, seed, cursor - 1)

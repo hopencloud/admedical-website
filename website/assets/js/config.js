@@ -5,7 +5,7 @@ window.SUPABASE_CONFIG = {
     table: "ads",
 };
 
-window.ADMEDICAL_LINK = "https://www.admedical.org/application/approval_confirm.do";
+window.ADMEDICAL_LINK = "https://admedical.org/approval-check/";
 
 window.PAGE_SIZE = 5;
 

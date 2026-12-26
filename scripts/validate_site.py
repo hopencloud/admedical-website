@@ -86,6 +86,24 @@ def check_internal_links() -> None:
         fail("내부링크 확장자", f"site.js → {bad[:3]}")
 
 
+# 2026-12-23 admedical.org 개편으로 사라진 옛 조회 URL. 302 로 로그인 페이지에 보내
+# 공개 조회가 안 된다(2026-12-26 죽은 링크 정리). 새 공개 주소는 아래 값이다.
+RETIRED_URLS = {
+    "www.admedical.org/application/approval_confirm.do": "https://admedical.org/approval-check/",
+    "www.admedical.org/application/approval_confirm_proc.do": "https://admedical.org/approval-check/",
+}
+
+
+def check_retired_links() -> None:
+    """개편으로 죽은 옛 admedical.org 링크가 HTML·JS 에 다시 들어오면 실패."""
+    targets = public_pages() + sorted((WEB / "assets" / "js").glob("*.js"))
+    for p in targets:
+        text = p.read_text(encoding="utf-8")
+        for old, new in RETIRED_URLS.items():
+            if old in text:
+                fail("죽은 링크", f"{rel(p)} → {old} (새 주소: {new})")
+
+
 def check_static_header() -> None:
     """헤더가 JS 주입으로 남아 있으면 네이버 Yeti 가 내부 링크를 못 읽는다."""
     for p in public_pages():
@@ -531,9 +549,9 @@ def check_statistics() -> None:
 
     # 데이터가 며칠째 안 들어오면 수집이 멈춘 것.
     #
-    # 수집은 사장님 맥북에서만 돌아간다 (admedical.org 가 데이터센터 IP 를 차단해
-    # 클라우드·VPN 경유가 전부 막힘 — probe-admedical / probe-nordvpn 참고).
-    # 맥북이 꺼져 있거나 파이프라인이 실패하면 조용히 멈추므로 여기서 잡아 알린다.
+    # 2026-12-26부터 수집은 GitHub Actions(daily-pipeline.yml)에서 돈다.
+    # 수집이 실패하거나 커밋·푸시가 막히면 조용히 멈추므로 여기서 잡아 알린다.
+    # (옛 사이트의 데이터센터 IP 차단은 2026-12-23 개편 API 로 해소됨 — CLAUDE.md 참고)
     #
     # 의협은 심의 결과를 며칠 늦게 올린다. 금요일치가 마지막이면 월요일 아침에
     # 이미 3일 전이고, 게시가 하루이틀 더 밀리면 5일까지 간다.
@@ -718,7 +736,7 @@ def main() -> int:
     SKIP_FRESHNESS = args.skip_freshness
 
     if not args.live_only:
-        for fn in (check_internal_links, check_static_header, check_images_alt,
+        for fn in (check_internal_links, check_retired_links, check_static_header, check_images_alt,
                    check_headings, check_title_tag, check_description_length,
                    check_social_meta, check_dataset_schema, check_prerender,
                    check_interactive_assets,

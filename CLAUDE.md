@@ -37,6 +37,7 @@
 5. AI 호출 실패 시 빈도수 기반 결과로 fallback
 
 ## 실행 (수동, 관리자 대시보드 /admin)
+- **2026-12-26부터 일일 통계 갱신은 GitHub Actions `daily-pipeline.yml` 예약 실행(04:47 KST, 백업 05:47 KST)이 담당.** 맥북 launchd(`com.admedical.daily`, `com.admedical.admin_agent`)는 중지 대상.
 - 일일 자동(launchd)은 폐기. 사장님이 /admin 에서 버튼으로 트리거.
 - 맥북의 admin_agent.py 가 Supabase admin_jobs 큐를 5초마다 polling 하여 subprocess 로 실행.
 - 작업 종류: collector / indexer (OCR+sync) / pipeline(전체 = daily_pipeline.sh)
@@ -212,7 +213,31 @@ push 재시도 루프는 손대지 않았다. 러너가 일회용이라 그 구�
 - 번호 사이에 구멍이 있다. 12-24 첫 번호 226268 앞의 14개(226254~226267)가 비어 있었다(구 시스템 건이 아직 안 올라온 듯). 그래서 `--miss-limit` 기본값을 15 → **40** 으로 올렸다.
 - `collector.collect_new()` 가 수집 루프의 한 곳이다 (`collector.py` main 과 `cloud_pipeline.py` 모두 이걸 쓴다).
 
-## 수집은 왜 맥북에서만 도는가 (2026-08-02 확인)
+## 2026-12-26 GitHub Actions 100% 이전 완료 — 맥북 불필요
+2026-12-23 admedical.org 개편으로 조회가 새 API(`api.kma.org/graphql`)로 바뀌면서,
+2026-08-02 에 확인했던 "데이터센터 IP 차단"은 더 이상 일어나지 않는다.
+**2026-12-26 GitHub Actions 러너(Azure 미국)에서 `scripts/cloud_pipeline.py` 가 105건을 수집·OCR·통계·커밋했고 에러 0** 이었다 (run `51907103051`, 23.2분).
+→ 아래 "수집은 왜 맥북에서만 도는가" 는 옛 사이트(2026-08-02) 기준 기록이다.
+
+- 스케줄: `.github/workflows/daily-pipeline.yml` 의 `schedule` — `47 19 * * *` (04:47 KST) + `47 20 * * *` (05:47 KST 백업). `workflow_dispatch` 는 그대로 둔다 (/admin "지금 실행").
+- `cloud_pipeline.py` 가 맥북 `daily_pipeline.sh` 의 뒤처리까지 돌린다:
+  `compute_statistics.py` → 이번주/이번달 TOP20 →(월요일·1일이면)지난주/지난달 TOP20 →
+  `prerender_static.py` → `compute_dept_expressions.py` → `render_dept_pages.py`.
+  후속 3단계는 각각 try/except 로 감싸 하나가 실패해도 나머지와 유효한 결과물은 커밋하고,
+  실패한 단계는 실행 요약(콘솔 + `$GITHUB_STEP_SUMMARY`)에 남긴다.
+- `ADMEDICAL_MAX_ATTEMPTS` 기본 400 (miss_limit 40 유지).
+- **수집 실패와 신규 0건을 구분한다**: collector 가 연속 에러(`STOP_ON_ERROR_STREAK`=5)로 멈추면
+  `CollectionError` → 종료 코드 1, 통계·HTML 을 한 글자도 덮어쓰지 않는다(직전 정상본 유지).
+  조회는 정상이고 신규 0건인 날은 실패가 아니므로 통계·페이지를 그대로 다시 계산한다.
+- 커밋 경로: `website/assets/data/*.json`(dept JSON 포함) + `website/top20.html` + `website/index.html` + `website/expressions`.
+- `news-daily.yml` 은 2026-12-26 AdSense P0 조치로 **disable 상태 유지** (재개 전까지 건드리지 말 것).
+- 맥북 launchd 중지: `launchctl unload ~/Library/LaunchAgents/com.admedical.daily.plist ~/Library/LaunchAgents/com.admedical.admin_agent.plist`
+- 옛 조회 링크 `https://www.admedical.org/application/approval_confirm.do` 는 302 로 로그인 페이지에 보낸다(공개 조회 불가).
+  새 공개 주소는 `https://admedical.org/approval-check/`. `validate_site.py check_retired_links` 가 옛 링크가 다시 들어오면 실패시킨다.
+
+## 수집은 왜 맥북에서만 도는가 (2026-08-02 확인 — 옛 사이트 기준, 2026-12-26 해소)
+> 2026-12-23 개편으로 조회 API 가 `api.kma.org/graphql` 로 바뀐 뒤에는 GitHub Actions(Azure) 에서도 정상 수집된다 — 바로 위 "2026-12-26 GitHub Actions 100% 이전 완료" 절 참고.
+
 `admedical.org` 는 **데이터센터 IP 대역을 통째로 차단**한다. 국가 차단이 아니다.
 직접 측정한 결과:
 
